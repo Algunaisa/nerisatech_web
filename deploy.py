@@ -10,7 +10,7 @@ Los archivos publicados viven en:
 Uso:
     python deploy.py compare                 # compara local vs servidor (no sube nada)
     python deploy.py upload-all              # sube solo los archivos que cambiaron
-    python deploy.py upload index.html presente/index.html   # sube archivos especificos
+    python deploy.py upload index.html checador/index.html   # sube archivos especificos
 
 Credenciales: se leen de server/.env (FTP_HOST, FTP_USER, FTP_PASS).
 Opcional: FTP_DIR_SITE para cambiar la carpeta remota.
@@ -166,7 +166,7 @@ def main() -> None:
         elif action == "upload":
             wanted = sys.argv[2:]
             if not wanted:
-                sys.exit("Indica al menos un archivo: python deploy.py upload presente/index.html")
+                sys.exit("Indica al menos un archivo: python deploy.py upload checador/index.html")
             todo = []
             for rel in wanted:
                 rel = Path(rel).as_posix().lstrip("./")

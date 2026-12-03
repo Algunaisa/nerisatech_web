@@ -63,7 +63,7 @@ Convertirnos en una empresa tecnológica reconocida por la creación de aplicaci
 │   ├── index.html
 │   ├── ads.txt
 │   ├── assets/
-│   ├── presente/
+│   ├── checador/
 │   ├── QRGames/
 │   └── isa/
 ├── Documentacion/
