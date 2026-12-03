@@ -43,6 +43,7 @@ PROTECTED = {"QRGames/index.html"}
 WEB_EXT = {
     ".html", ".htm", ".css", ".js", ".json", ".svg", ".png", ".jpg", ".jpeg",
     ".webp", ".gif", ".ico", ".pdf", ".txt", ".xml", ".webmanifest",
+    ".mp4", ".webm",
 }
 
 

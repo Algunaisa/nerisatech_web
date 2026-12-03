@@ -38,14 +38,14 @@ nav{position:sticky;top:0;z-index:20;background:#fffffff2;backdrop-filter:blur(1
 section{padding:82px 0}.heading{max-width:720px;margin:0 auto 40px;text-align:center}.heading .eyebrow2{color:var(--blue);font-size:.72rem;font-weight:900;letter-spacing:.08em}.heading h2{font-size:clamp(2rem,4vw,2.9rem);line-height:1.1;letter-spacing:-.035em;margin:7px 0 12px}.heading p{color:var(--muted);margin:0}
 .features{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.feature{background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px 13px;text-align:center;min-height:225px}.feature-icon{width:52px;height:52px;margin:0 auto 15px;border-radius:50%;background:#eaf2ff;color:var(--blue);display:grid;place-items:center;font-size:1.25rem}.feature h3{font-size:.92rem;line-height:1.2;margin:0 0 9px}.feature p{font-size:.72rem;color:var(--muted);margin:0}
 
-.how{background:#fff}.steps{display:grid;grid-template-columns:1fr 1fr;gap:22px}.demo-card{border:1px solid var(--line);border-radius:20px;padding:18px;background:#fff;text-align:center}.demo-card h3{margin:4px 0 3px;font-size:1rem}.demo-card p{margin:0 0 16px;color:var(--muted);font-size:.82rem}.gif{height:245px;border:2px dashed #9fc0ff;border-radius:16px;background:#f8fbff;display:grid;place-items:center;color:#6681b3}.gif .play{width:50px;height:50px;border-radius:50%;background:#e5efff;display:grid;place-items:center;margin:0 auto 9px}.gif strong{display:block;color:#58739f}.gif code{font-size:.72rem}
+.how{background:#fff}.steps{display:grid;grid-template-columns:1fr 1fr;gap:22px}.demo-card{border:1px solid var(--line);border-radius:20px;padding:18px;background:#fff;text-align:center}.demo-card h3{margin:4px 0 3px;font-size:1rem}.demo-card p{margin:0 0 16px;color:var(--muted);font-size:.82rem}.gif{height:245px;border:2px dashed #9fc0ff;border-radius:16px;background:#f8fbff;display:grid;place-items:center;color:#6681b3}.gif .play{width:50px;height:50px;border-radius:50%;background:#e5efff;display:grid;place-items:center;margin:0 auto 9px}.gif strong{display:block;color:#58739f}.gif code{font-size:.72rem}.video-demo{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:42px;align-items:center;margin-top:28px}.video-frame{position:relative;width:100%;max-width:300px;justify-self:center;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:#0e1726;box-shadow:0 22px 60px rgba(23,32,51,.18)}.video-frame video{display:block;width:100%;height:auto;background:#000}.video-info h3{font-size:1.35rem;margin:0 0 10px}.video-info p{color:var(--muted);margin:0 0 18px;font-size:.95rem}.video-steps{list-style:none;padding:0;margin:0;display:grid;gap:14px}.video-steps li{display:flex;gap:12px;align-items:flex-start;font-size:.92rem;color:#344054}.video-steps .num{flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:#e5efff;color:var(--blue);display:grid;place-items:center;font-weight:800;font-size:.78rem}
 
 .cta-wrap{padding-top:0}.cta-box{padding:38px 48px;border-radius:20px;color:#fff;background:linear-gradient(105deg,#1f4295,#2563eb);display:flex;align-items:center;justify-content:space-between;gap:35px;box-shadow:0 22px 50px #2563eb30}.cta-content h2{margin:0 0 8px;font-size:1.9rem}.cta-content p{margin:0;color:#ffffffdb;max-width:560px;font-size:.92rem}.cta-action{text-align:center;min-width:260px}.cta-action .primary{background:#fff;color:#1d4ed8;box-shadow:none;width:100%}.cta-action small{display:block;margin-top:8px;color:#b9f7cf}
 
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.85rem;background:#fff}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center}.footer-brand{font-weight:850;color:var(--dark)}.footer-brand small{display:block;font-weight:500;color:var(--muted)}
 
 @media(max-width:1000px){.features{grid-template-columns:repeat(3,1fr)}.hero-grid{grid-template-columns:1fr .8fr}.hero-benefits{grid-template-columns:1fr 1fr}.links{gap:15px}}
-@media(max-width:800px){.hero-grid,.steps{grid-template-columns:1fr}.phone-area{min-height:540px}.hero-copy{max-width:none}.features{grid-template-columns:1fr 1fr}.cta-box{flex-direction:column;align-items:flex-start}.cta-action{width:100%;max-width:340px}}
+@media(max-width:800px){.hero-grid,.steps,.video-demo{grid-template-columns:1fr}.phone-area{min-height:540px}.hero-copy{max-width:none}.features{grid-template-columns:1fr 1fr}.cta-box{flex-direction:column;align-items:flex-start}.cta-action{width:100%;max-width:340px}}
 @media(max-width:600px){.wrap{width:min(100% - 28px,1120px)}.links a:not(.cta){display:none}.nav{min-height:64px}.hero{padding-top:55px}.hero-benefits{grid-template-columns:1fr}.phone{width:275px}.features{grid-template-columns:1fr 1fr}.feature{min-height:210px}.cta-box{padding:30px 24px}.foot{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
@@ -119,9 +119,22 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <section id="como" class="how">
 <div class="wrap">
 <div class="heading"><div class="eyebrow2">ASÍ FUNCIONA</div><h2>Fácil para tu equipo. Poderoso para RH.</h2><p>Tus empleados registran su asistencia en segundos y tú obtienes la información que necesitas al instante.</p></div>
-<div class="steps">
-<div class="demo-card"><h3>Para el empleado</h3><p>Entra a tu enlace, permite la ubicación y registra.</p><div class="gif"><div><div class="play">▶</div><strong>GIF DEMO EMPLEADO</strong><br><span>Sube tu GIF aquí</span><br><code>assets/demo-asistencia.gif</code></div></div></div>
-<div class="demo-card"><h3>Para Recursos Humanos</h3><p>Consulta, filtra y genera reportes en segundos.</p><div class="gif"><div><div class="play">▶</div><strong>GIF DEMO RH</strong><br><span>Sube tu GIF aquí</span><br><code>assets/demo-reportes.gif</code></div></div></div>
+<div class="video-demo">
+<div class="video-frame">
+<video controls playsinline preload="metadata" poster="assets/video-presente-poster.webp" width="410" height="848">
+<source src="assets/video-presente.mp4" type="video/mp4">
+Tu navegador no soporta video HTML5. <a href="assets/video-presente.mp4">Descarga el video explicativo</a>.
+</video>
+</div>
+<div class="video-info">
+<h3>Un solo flujo, de principio a fin</h3>
+<p>Mira cómo un empleado registra su entrada y cómo Recursos Humanos consulta la información en segundos.</p>
+<ul class="video-steps">
+<li><span class="num">1</span><span><strong>Vincula tu dispositivo.</strong> El empleado se identifica una sola vez con su código.</span></li>
+<li><span class="num">2</span><span><strong>Registra entrada o salida.</strong> La ubicación se valida automáticamente desde el celular.</span></li>
+<li><span class="num">3</span><span><strong>Consulta y exporta.</strong> RH filtra por empleado o fecha y descarga el reporte.</span></li>
+</ul>
+</div>
 </div>
 </div>
 </section>
