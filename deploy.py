@@ -81,7 +81,9 @@ def site_files() -> dict:
         rel = path.relative_to(WEB_DIR).as_posix()
         if any(part in SKIP_DIRS for part in rel.split("/")):
             continue
-        if path.name in SKIP_FILES or path.suffix.lower() not in WEB_EXT:
+        if path.name in SKIP_FILES:
+            continue
+        if path.suffix.lower() not in WEB_EXT and path.name != ".htaccess":
             continue
         if rel.startswith(SKIP_PREFIXES):
             continue

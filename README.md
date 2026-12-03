@@ -96,6 +96,7 @@ python deploy.py upload index.html ads.txt      # subir archivos concretos (ruta
 ```
 
 - El script nunca borra archivos del servidor.
+- La antigua ruta `/presente/` redirige con 301 a `/checador/`.
 - `QRGames/index.html` está protegido: la versión del servidor es más nueva. Sincronízala antes de subirla.
 - El subdominio `tools.nerisatech.com` se publica desde el repo `Tools` (`C:\Repo\Tools`).
 
