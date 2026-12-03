@@ -1,0 +1,7 @@
+# Bot/scripts locales y credenciales (FTP, Telegram, Supabase)
+server/
+
+# Archivos locales del editor
+.deep-copilot/
+**/__pycache__/
+*.pyc

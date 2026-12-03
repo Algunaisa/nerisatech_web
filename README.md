@@ -81,6 +81,22 @@ Convertirnos en una empresa tecnológica reconocida por la creación de aplicaci
 
 ---
 
+## 🚀 Publicar cambios en nerisatech.com
+
+El sitio en producción está en Hostinger (FTP), no en GitHub Pages. Las credenciales viven en `server/.env` (ignorado por git).
+
+```bash
+python deploy.py compare                        # ver qué difiere entre el repo y el servidor
+python deploy.py upload-all                     # subir solo los archivos cambiados
+python deploy.py upload index.html ads.txt      # subir archivos concretos
+```
+
+- El script nunca borra archivos del servidor.
+- `QRGames/index.html` está protegido: la versión del servidor es más nueva. Sincronízala antes de subirla.
+- El subdominio `tools.nerisatech.com` se publica desde el repo `Tools` (`C:\Repo\Tools`).
+
+---
+
 ## 🤝 Cómo contribuir
 
 Si formas parte del equipo:
