@@ -50,6 +50,28 @@
     .contact{padding:75px 0}.contact-box{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:30px;padding:42px 48px;border:1px solid rgba(0,221,202,.55);border-radius:24px;background:radial-gradient(ellipse at 80% 20%,rgba(0,221,202,.17),transparent 35%),linear-gradient(110deg,#0b263a,#071625);box-shadow:0 20px 65px rgba(0,0,0,.25)}.contact-box:after{content:"";position:absolute;right:-20px;bottom:-110px;width:330px;height:190px;background:url("assets/fondo-n.svg") center/contain no-repeat;opacity:.8;pointer-events:none}.contact-box h2{font-size:clamp(27px,3vw,38px);max-width:600px}.contact-box p{color:var(--muted);margin:10px 0 0}
     footer{border-top:1px solid rgba(91,180,203,.2);padding:28px 0 34px;background:rgba(3,12,22,.6)}.footer-row{display:flex;align-items:center;justify-content:space-between;gap:20px}.footer-brandline{display:flex;align-items:center;gap:22px}.footer-brandline .brand img{height:34px}.footer-brandline p{font-size:12px;color:var(--muted);margin:0;padding-left:22px;border-left:1px solid var(--line)}.footer-links{display:flex;gap:20px;font-size:12px;color:var(--muted)}.footer-links a:hover{color:var(--teal)}
     .mobile-only{display:none}
+    .landing-feature{display:grid;grid-template-columns:.85fr 1.15fr;gap:32px;align-items:center;padding:34px;border:1px solid rgba(0,221,202,.35);border-radius:26px;background:radial-gradient(ellipse at 12% 0%,rgba(0,221,202,.13),transparent 42%),linear-gradient(120deg,rgba(9,34,52,.95),rgba(6,19,33,.92));box-shadow:var(--shadow);margin-bottom:22px;overflow:hidden}
+    .landing-feature-copy h3{font-size:clamp(28px,3.6vw,42px);line-height:1.08;letter-spacing:-1.4px;margin:10px 0 12px}
+    .landing-feature-copy p{color:var(--muted);margin:0 0 18px;max-width:470px}
+    .landing-points{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;padding:0;margin:0 0 22px;list-style:none;color:#c8d8e1;font-size:13px}
+    .landing-points li::before{content:"✓";color:var(--teal);font-weight:800;margin-right:8px}
+    .landing-carousel{position:relative;min-width:0}
+    .landing-viewport{overflow:hidden;border:1px solid rgba(83,163,190,.4);border-radius:20px;background:linear-gradient(145deg,rgba(12,37,57,.9),rgba(5,19,32,.96))}
+    .landing-track{display:flex;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+    .landing-slide{min-width:100%;padding:26px 28px;display:flex;flex-direction:column;align-items:flex-start}
+    .landing-slide-top{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;margin-bottom:18px;min-height:56px}
+    .landing-logo{height:56px;width:auto;max-width:62%;object-fit:contain}
+    .landing-type{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--teal);border:1px solid rgba(0,221,202,.35);border-radius:50px;padding:5px 10px;white-space:nowrap}
+    .landing-slide h4{font-size:22px;margin:0 0 7px}
+    .landing-slide p{font-size:13px;color:var(--muted);margin:0 0 16px;min-height:62px}
+    .landing-controls{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px}
+    .landing-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#f4f8fb;cursor:pointer;font-size:16px;display:grid;place-items:center;transition:border-color .2s,color .2s}
+    .landing-btn:hover{border-color:var(--teal);color:var(--teal)}
+    .landing-dots{display:flex;gap:8px;align-items:center}
+    .landing-dot{width:8px;height:8px;border-radius:50%;border:0;background:rgba(255,255,255,.25);cursor:pointer;padding:0;transition:width .2s,background .2s}
+    .landing-dot.is-active{width:22px;border-radius:99px;background:var(--teal)}
+    @media(max-width:900px){.landing-feature{grid-template-columns:1fr;padding:28px}}
+    @media(max-width:700px){.landing-points{grid-template-columns:1fr}.landing-slide{padding:22px}.landing-logo{height:46px;max-width:58%}.landing-slide p{min-height:0}}
     @media(max-width:900px){.nav-links{gap:18px}.hero-grid{grid-template-columns:1fr 1fr}.hero-art{min-height:330px}.project-card{grid-template-columns:1fr}.project-image{height:170px;min-height:0}.project-info{padding:20px}.about-panel{grid-template-columns:.55fr 1fr}}
     @media(max-width:700px){.container{width:min(100% - 34px,560px)}.nav{height:68px}.brand{font-size:25px}.brand img{height:32px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:68px;left:0;right:0;padding:20px 24px 24px;background:#071625;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:18px}.nav-links.open{display:flex}.nav-links .btn{width:100%}.hero{padding:58px 0 60px;min-height:auto}.hero-grid{grid-template-columns:1fr;gap:18px}.hero-art{min-height:245px;grid-row:1}.hero-art img{width:110%}.hero-copy{font-size:16px}.hero-actions .btn{flex:1}.section-head{display:block}.section-intro{margin-top:14px}.service-grid,.projects-grid{grid-template-columns:1fr}.service-card{padding:23px}.project-card{grid-template-columns:42% 1fr;min-height:190px}.project-image{height:auto;min-height:190px}.project-info{padding:16px}.project-info h3{font-size:19px}.steps{grid-template-columns:1fr 1fr;row-gap:32px}.steps:before{display:none}.why-grid{grid-template-columns:1fr}.about-panel{grid-template-columns:1fr;padding:28px}.about-mark{font-size:90px;letter-spacing:-12px}.contact-box{display:block;padding:30px 25px}.contact-box .btn{margin-top:22px;width:100%}.footer-row,.footer-brandline{align-items:flex-start;flex-direction:column}.footer-brandline p{border:0;padding:0}.footer-links{flex-wrap:wrap}.watermark{width:90vw;right:-35vw;top:160px;opacity:.55}}
     @media(max-width:420px){.project-card{grid-template-columns:1fr}.project-image{height:170px}.hero-actions{flex-direction:column}.hero-actions .btn{width:100%}.steps{gap:22px 12px}}
@@ -105,6 +127,60 @@
   <section id="proyectos">
     <div class="container">
       <div class="section-head"><div><div class="section-kicker">Nuestro trabajo</div><h2>Proyectos <span class="accent">destacados.</span></h2></div><p class="section-intro">Ideas que se convierten en productos digitales. Estos son algunos ejemplos de lo que podemos construir.</p></div>
+      <div class="landing-feature">
+        <div class="landing-feature-copy">
+          <span class="tag">Proyecto principal</span>
+          <h3>Landing Pages</h3>
+          <p>Diseñamos y desarrollamos landings rápidas, responsivas y enfocadas en conversión: desde la identidad visual hasta la publicación y medición.</p>
+          <ul class="landing-points">
+            <li>Diseño a medida</li>
+            <li>100% responsive</li>
+            <li>Carga rápida y SEO</li>
+            <li>Analítica integrada</li>
+          </ul>
+          <a class="btn btn-primary" href="mailto:hola@nerisatech.com?subject=Quiero%20una%20landing%20page">Quiero mi landing <span>↗</span></a>
+        </div>
+        <div class="landing-carousel" role="region" aria-roledescription="carrusel" aria-label="Landing pages desarrolladas">
+          <div class="landing-viewport">
+            <div class="landing-track">
+              <article class="landing-slide is-active" role="group" aria-roledescription="diapositiva" aria-label="1 de 4">
+                <div class="landing-slide-top"><img class="landing-logo" src="assets/logo-urbanarte.webp" alt="UrbanArte" width="541" height="400" loading="eager"><span class="landing-type">Inmobiliaria</span></div>
+                <h4>UrbanArte</h4>
+                <p>Landing para una inmobiliaria en Guadalajara y Tonalá: catálogo de propiedades, asesoría personalizada y contacto directo.</p>
+                <a class="text-link" href="https://urbanarte.com.mx" target="_blank" rel="noopener">Visitar landing →</a>
+              </article>
+              <article class="landing-slide" role="group" aria-roledescription="diapositiva" aria-label="2 de 4" aria-hidden="true" inert>
+                <div class="landing-slide-top"><img class="landing-logo" src="assets/logo-presente.svg" alt="Presente" width="560" height="140" loading="eager"><span class="landing-type">Asistencia</span></div>
+                <h4>Presente</h4>
+                <p>Landing de control de asistencia para empresas: registro desde el celular, validación de ubicación y reportes listos para Recursos Humanos.</p>
+                <a class="text-link" href="https://nerisatech.com/presente/" target="_blank" rel="noopener">Visitar landing →</a>
+              </article>
+              <article class="landing-slide" role="group" aria-roledescription="diapositiva" aria-label="3 de 4" aria-hidden="true" inert>
+                <div class="landing-slide-top"><img class="landing-logo" src="assets/logo-qrgames.svg" alt="QRGames" width="560" height="140" loading="eager"><span class="landing-type">Juegos y QR</span></div>
+                <h4>QRGames</h4>
+                <p>Landing de experiencias interactivas con códigos QR para restaurantes, eventos y activaciones de marca.</p>
+                <a class="text-link" href="https://nerisatech.com/QRGames/" target="_blank" rel="noopener">Visitar landing →</a>
+              </article>
+              <article class="landing-slide" role="group" aria-roledescription="diapositiva" aria-label="4 de 4" aria-hidden="true" inert>
+                <div class="landing-slide-top"><img class="landing-logo" src="assets/logo-tools.svg" alt="NerisaTools" width="560" height="140" loading="eager"><span class="landing-type">Utilidades</span></div>
+                <h4>Tools</h4>
+                <p>Landing de herramientas digitales gratuitas: calculadoras, generador de códigos QR, tarjetas NFC y más utilidades.</p>
+                <a class="text-link" href="https://tools.nerisatech.com" target="_blank" rel="noopener">Visitar landing →</a>
+              </article>
+            </div>
+          </div>
+          <div class="landing-controls">
+            <button class="landing-btn landing-prev" type="button" aria-label="Landing anterior">←</button>
+            <div class="landing-dots" role="tablist" aria-label="Seleccionar landing">
+              <button class="landing-dot is-active" type="button" role="tab" aria-selected="true" aria-label="UrbanArte"></button>
+              <button class="landing-dot" type="button" role="tab" aria-selected="false" aria-label="Presente"></button>
+              <button class="landing-dot" type="button" role="tab" aria-selected="false" aria-label="QRGames"></button>
+              <button class="landing-dot" type="button" role="tab" aria-selected="false" aria-label="Tools"></button>
+            </div>
+            <button class="landing-btn landing-next" type="button" aria-label="Siguiente landing">→</button>
+          </div>
+        </div>
+      </div>
       <div class="projects-grid">
         <article class="project-card project-card-featured"><div class="project-image"><img src="assets/proyecto-tools.svg" alt="Proyecto Tools"></div><div class="project-info"><span class="tag">Herramientas de utilidad</span><h3>Tools</h3><p>Herramientas digitales gratuitas para el día a día: calculadoras, códigos QR, tarjetas NFC y nuevas utilidades en constante desarrollo.</p><a class="text-link" href="https://tools.nerisatech.com" target="_blank" rel="noopener">Ver Tools →</a></div></article>
         <article class="project-card"><div class="project-image"><img src="assets/proyecto-presente.svg" alt="Proyecto Presente"></div><div class="project-info"><span class="tag">Control de asistencia</span><h3>Presente</h3><p>Una herramienta web para facilitar el registro y seguimiento de asistencia de equipos de trabajo.</p><a class="text-link" href="presente/index.html">Ver Presente →</a></div></article>
@@ -158,6 +234,58 @@
   const nav=document.getElementById('navLinks');
   toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'✕':'☰';});
   nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='☰';}));
+</script>
+<script>
+  (() => {
+    const carousel = document.querySelector('.landing-carousel');
+    if (!carousel) return;
+    const track = carousel.querySelector('.landing-track');
+    const slides = [...carousel.querySelectorAll('.landing-slide')];
+    const dots = [...carousel.querySelectorAll('.landing-dot')];
+    const prev = carousel.querySelector('.landing-prev');
+    const next = carousel.querySelector('.landing-next');
+    let index = 0;
+    let timer = null;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function render() {
+      track.style.transform = `translateX(-${index * 100}%)`;
+      slides.forEach((slide, i) => {
+        const active = i === index;
+        slide.classList.toggle('is-active', active);
+        slide.setAttribute('aria-hidden', String(!active));
+        slide.toggleAttribute('inert', !active);
+      });
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('is-active', i === index);
+        dot.setAttribute('aria-selected', String(i === index));
+      });
+    }
+
+    function go(target) {
+      index = (target + slides.length) % slides.length;
+      render();
+    }
+
+    function stop() {
+      if (timer) { clearInterval(timer); timer = null; }
+    }
+
+    function start() {
+      stop();
+      if (!reduceMotion) timer = setInterval(() => go(index + 1), 6500);
+    }
+
+    prev.addEventListener('click', () => { go(index - 1); start(); });
+    next.addEventListener('click', () => { go(index + 1); start(); });
+    dots.forEach((dot, i) => dot.addEventListener('click', () => { go(i); start(); }));
+    carousel.addEventListener('mouseenter', stop);
+    carousel.addEventListener('mouseleave', start);
+    carousel.addEventListener('focusin', stop);
+    carousel.addEventListener('focusout', start);
+    render();
+    start();
+  })();
 </script>
 </body>
 </html>
