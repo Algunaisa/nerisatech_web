@@ -1,0 +1,16 @@
+NERISATECH - PROPUESTA DE LANDING PAGE
+
+Contenido:
+- index.html: landing page responsive, HTML/CSS/JS en un solo archivo.
+- assets/: imágenes y gráficos usados por la página.
+
+Instalación:
+1. Sube index.html y la carpeta assets completa a public_html (o a la carpeta del dominio).
+2. Conserva la estructura de carpetas.
+3. Abre el dominio para revisar.
+
+Personalización pendiente:
+- Sustituir los recortes de referencia de hero y proyectos por capturas/mockups definitivos de cada producto.
+- Agregar enlaces reales a redes sociales y demos.
+- Confirmar datos de contacto y textos comerciales.
+- El logo de texto está recreado con HTML/CSS para que sea editable; sustituirlo por el SVG oficial si se desea máxima fidelidad.

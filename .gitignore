@@ -3,5 +3,6 @@ server/
 
 # Archivos locales del editor
 .deep-copilot/
+*.zip
 **/__pycache__/
 *.pyc

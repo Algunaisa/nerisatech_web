@@ -59,13 +59,17 @@ Convertirnos en una empresa tecnológica reconocida por la creación de aplicaci
 ## 📂 Estructura del proyecto
 
 /
-├── index.html
-├── css/
-├── js/
-├── assets/
-│   ├── images/
-│   ├── icons/
-│   └── logos/
+├── Archivos_web/                  # ÚNICO contenido que se publica
+│   ├── index.html
+│   ├── ads.txt
+│   ├── assets/
+│   ├── presente/
+│   ├── QRGames/
+│   └── isa/
+├── Documentacion/
+├── nerisatech_landing_propuesta/  # propuesta fuente de la landing
+├── server/                        # credenciales y scripts locales (ignorado)
+├── deploy.py
 └── README.md
 
 ---
@@ -83,12 +87,12 @@ Convertirnos en una empresa tecnológica reconocida por la creación de aplicaci
 
 ## 🚀 Publicar cambios en nerisatech.com
 
-El sitio en producción está en Hostinger (FTP), no en GitHub Pages. Las credenciales viven en `server/.env` (ignorado por git).
+Todo lo que se publica vive en `Archivos_web/`. El sitio en producción está en Hostinger (FTP), no en GitHub Pages. Las credenciales viven en `server/.env` (ignorado por git).
 
 ```bash
-python deploy.py compare                        # ver qué difiere entre el repo y el servidor
+python deploy.py compare                        # ver qué difiere entre Archivos_web y el servidor
 python deploy.py upload-all                     # subir solo los archivos cambiados
-python deploy.py upload index.html ads.txt      # subir archivos concretos
+python deploy.py upload index.html ads.txt      # subir archivos concretos (rutas dentro de Archivos_web)
 ```
 
 - El script nunca borra archivos del servidor.

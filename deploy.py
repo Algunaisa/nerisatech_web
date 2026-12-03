@@ -4,10 +4,13 @@ Publica el sitio nerisatech.com en Hostinger por FTP.
 El sitio en produccion vive en:
     domains/nerisatech.com/public_html
 
+Los archivos publicados viven en:
+    Archivos_web/
+
 Uso:
     python deploy.py compare                 # compara local vs servidor (no sube nada)
     python deploy.py upload-all              # sube solo los archivos que cambiaron
-    python deploy.py upload presente/index.html   # sube archivos especificos
+    python deploy.py upload index.html presente/index.html   # sube archivos especificos
 
 Credenciales: se leen de server/.env (FTP_HOST, FTP_USER, FTP_PASS).
 Opcional: FTP_DIR_SITE para cambiar la carpeta remota.
@@ -20,19 +23,17 @@ import os
 import sys
 from ftplib import FTP
 from io import BytesIO
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 REPO = Path(__file__).resolve().parent
+WEB_DIR = REPO / "Archivos_web"
 ENV_PATH = REPO / "server" / ".env"
 REMOTE_DIR_DEFAULT = "domains/nerisatech.com/public_html"
 
-# Carpetas que no forman parte del sitio publicado.
-SKIP_DIRS = {".git", "server", ".deep-copilot", "node_modules", "__pycache__"}
-# Archivos del repo que no se publican.
-SKIP_FILES = {
-    ".gitignore", ".gitattributes", "README.md", "CNAME", "deploy.py",
-    "nerissa-studio-landing.html", "favicon (1).svg", "favicon_1 (1).svg",
-}
+# Carpetas dentro de Archivos_web que no se publican.
+SKIP_DIRS = {".deep-copilot", "node_modules", "__pycache__"}
+# Archivos dentro de Archivos_web que no se publican.
+SKIP_FILES = {".DS_Store", "Thumbs.db"}
 # Borradores que se conservan solo en el repo.
 SKIP_PREFIXES = ("isa/portafolio/_noTocar/",)
 # Archivos cuya version del servidor es mas nueva que la del repo.
@@ -70,11 +71,13 @@ def connect(env: dict) -> FTP:
 
 def site_files() -> dict:
     """Devuelve {ruta_relativa_posix: Path local} de lo que se publica."""
+    if not WEB_DIR.is_dir():
+        sys.exit(f"No existe la carpeta de publicacion: {WEB_DIR}")
     files = {}
-    for path in REPO.rglob("*"):
+    for path in WEB_DIR.rglob("*"):
         if not path.is_file():
             continue
-        rel = path.relative_to(REPO).as_posix()
+        rel = path.relative_to(WEB_DIR).as_posix()
         if any(part in SKIP_DIRS for part in rel.split("/")):
             continue
         if path.name in SKIP_FILES or path.suffix.lower() not in WEB_EXT:
@@ -124,7 +127,7 @@ def compare(ftp: FTP, remote_dir: str, files: dict) -> list[tuple[str, str]]:
 
 
 def upload(ftp: FTP, remote_dir: str, rel: str, path: Path) -> None:
-    ensure_remote_dir(ftp, remote_dir, str(Path(rel).parent).replace("\\", "/"))
+    ensure_remote_dir(ftp, remote_dir, PurePosixPath(rel).parent.as_posix())
     with open(path, "rb") as fh:
         ftp.storbinary(f"STOR {remote_dir}/{rel}", fh)
 
