@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /isa/analytics/
+Disallow: /gdlmrclean/
+
+Sitemap: https://nerisatech.com/sitemap.xml
