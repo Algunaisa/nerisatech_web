@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06111f">
+<title>Landing Pages a medida | NerisaTech</title>
+<meta name="description" content="Creamos landing pages únicas, cuidadas al detalle y enfocadas en que tus clientes te contacten. Diseño humano, estrategia y acompañamiento de Neri + Isa.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://nerisatech.com/landing-pages/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NerisaTech">
+<meta property="og:title" content="Landing Pages a medida | NerisaTech">
+<meta property="og:description" content="Landing pages únicas, cuidadas al detalle y enfocadas en conversión. Sin plantillas repetidas.">
+<meta property="og:url" content="https://nerisatech.com/landing-pages/">
+<meta property="og:image" content="https://nerisatech.com/landing-pages/assets/og-landing-pages.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Landing Pages a medida | NerisaTech">
+<meta name="twitter:description" content="Landing pages únicas, cuidadas al detalle y enfocadas en conversión.">
+<meta name="twitter:image" content="https://nerisatech.com/landing-pages/assets/og-landing-pages.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06111f;--bg2:#081a2b;--panel:#0a1d2e;--teal:#00ddca;--teal2:#00aebd;--pink:#ff9bc9;--white:#f4f8fb;--muted:#a9bac7;--line:rgba(91,180,203,.27);--shadow:0 24px 70px rgba(0,0,0,.35);--radius:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--white);font-family:"DM Sans",system-ui,sans-serif;line-height:1.6;overflow-x:hidden}a{color:inherit;text-decoration:none}img{max-width:100%}
+.ambient{position:fixed;inset:0;pointer-events:none;z-index:-2;background:radial-gradient(ellipse at 78% 12%,rgba(0,183,183,.13),transparent 34%),radial-gradient(ellipse at 10% 70%,rgba(255,122,182,.07),transparent 34%),linear-gradient(180deg,#06111f,#071625 55%,#06111f)}
+.container{width:min(1160px,calc(100% - 44px));margin:auto}
+.site-header{position:sticky;top:0;z-index:50;background:rgba(5,16,29,.84);backdrop-filter:blur(18px);border-bottom:1px solid rgba(0,221,202,.13)}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand img{height:38px;width:auto;display:block}
+.nav-links{display:flex;align-items:center;gap:26px;font-size:14px;color:#d7e2e9}
+.nav-links a:hover{color:var(--teal)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 21px;border-radius:12px;font-weight:800;font-size:14px;border:1px solid transparent;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;text-align:center}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(110deg,#00e8d2,#00bfc8);color:#03131c;box-shadow:0 10px 30px rgba(0,221,202,.18)}
+.btn-outline{border-color:rgba(0,221,202,.65);color:#f3fbfc;background:rgba(4,20,32,.42)}
+.btn-outline:hover{background:rgba(0,221,202,.09)}
+.btn-whatsapp{background:#25d366;color:#062b18;box-shadow:0 10px 25px rgba(37,211,102,.25)}
+.btn-whatsapp:hover{box-shadow:0 14px 30px rgba(37,211,102,.35)}
+.btn-whatsapp svg,.btn-email svg{width:18px;height:18px}
+.hero{padding:84px 0 76px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:46px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:2px;color:var(--teal);font-size:11px;font-weight:800}
+.eyebrow:before{content:"";width:34px;height:3px;background:var(--teal);box-shadow:0 0 14px var(--teal)}
+h1{font-size:clamp(40px,5.4vw,68px);line-height:1.02;letter-spacing:-2.6px;margin:20px 0 18px;font-weight:800;max-width:680px}
+h1 span{color:var(--teal)}
+.hero-copy{color:#c2d0d9;font-size:18px;max-width:620px;margin:0 0 28px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero-note{margin-top:18px;font-size:12px;color:var(--muted)}
+.hero-note strong{color:var(--white)}
+.hero-visual{position:relative;display:flex;justify-content:center}
+.browser{width:100%;max-width:520px;background:linear-gradient(145deg,#0c263b,#071625);border:1px solid rgba(0,221,202,.35);border-radius:24px;box-shadow:var(--shadow);overflow:hidden;transform:rotate(-1.2deg)}
+.browser-bar{height:36px;background:rgba(255,255,255,.06);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:0 14px}
+.browser-bar i{width:8px;height:8px;border-radius:50%;background:#5b8094;display:block}
+.browser-bar i:first-child{background:#ff7a8a}.browser-bar i:nth-child(2){background:#ffd76b}.browser-bar i:nth-child(3){background:#7cf7d4}
+.browser-body{padding:26px}
+.browser-kicker{font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--teal);font-weight:800}
+.browser-title{font-size:clamp(22px,2.8vw,30px);line-height:1.1;letter-spacing:-1px;font-weight:800;margin:8px 0 14px}
+.browser-lines span{display:block;height:8px;border-radius:99px;background:rgba(255,255,255,.12);margin-bottom:8px}
+.browser-lines span:nth-child(2){width:82%}.browser-lines span:nth-child(3){width:64%}
+.browser-logos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0}
+.browser-logos img{height:24px;width:100%;object-fit:contain;background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:10px;padding:7px 10px}
+.browser-cta{display:inline-flex;background:var(--teal);color:#03131c;padding:8px 14px;border-radius:9px;font-size:12px;font-weight:800}
+.float-badge{position:absolute;right:-8px;bottom:18px;background:linear-gradient(110deg,#ff9bc9,#ffd7e8);color:#2a0b1a;font-size:11px;font-weight:900;padding:10px 14px;border-radius:999px;box-shadow:0 14px 30px rgba(0,0,0,.3);transform:rotate(2deg)}
+section{padding:82px 0;position:relative}
+.section-head{max-width:760px;margin:0 auto 42px;text-align:center}
+.kicker{color:var(--pink);font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+.section-head h2{font-size:clamp(30px,4vw,46px);line-height:1.08;letter-spacing:-1.5px;margin:10px 0 14px}
+.section-head p{color:var(--muted);margin:0}
+.problem{background:linear-gradient(180deg,rgba(7,25,42,.5),rgba(5,19,33,.2));border-top:1px solid rgba(91,180,203,.12);border-bottom:1px solid rgba(91,180,203,.12)}
+.problem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.problem-card{background:linear-gradient(145deg,rgba(12,37,57,.82),rgba(5,19,32,.88));border:1px solid rgba(73,169,196,.35);border-radius:18px;padding:24px;transition:transform .25s,border-color .25s}
+.problem-card:hover{transform:translateY(-4px);border-color:rgba(255,122,182,.55)}
+.problem-num{font-size:11px;font-weight:900;color:var(--pink);letter-spacing:.1em}
+.problem-card h3{font-size:17px;margin:10px 0 8px;line-height:1.25}
+.problem-card p{font-size:13px;color:var(--muted);margin:0}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pillar{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px;transition:transform .25s,border-color .25s}
+.pillar:hover{transform:translateY(-4px);border-color:rgba(0,221,202,.55)}
+.pillar-icon{width:50px;height:50px;border-radius:14px;background:rgba(0,221,202,.1);color:var(--teal);display:grid;place-items:center;margin-bottom:14px}
+.pillar-icon svg{width:26px;height:26px}
+.pillar h3{font-size:19px;margin:0 0 8px}
+.pillar p{font-size:13px;color:var(--muted);margin:0}
+.ai-box{margin-top:22px;padding:34px;border:1px solid rgba(255,122,182,.32);border-radius:22px;background:radial-gradient(ellipse at 10% 0%,rgba(255,122,182,.12),transparent 42%),linear-gradient(120deg,rgba(10,36,55,.95),rgba(6,19,33,.92));transition:transform .25s,border-color .25s}
+.ai-box:hover{transform:translateY(-3px);border-color:rgba(255,122,182,.55)}
+.ai-box h3{font-size:clamp(24px,3vw,34px);line-height:1.1;letter-spacing:-1px;margin:8px 0 12px;max-width:800px}
+.ai-box p{color:var(--muted);max-width:850px;margin:0}
+.compare{background:linear-gradient(180deg,rgba(8,28,46,.5),rgba(6,17,31,.15));border-top:1px solid rgba(91,180,203,.12);border-bottom:1px solid rgba(91,180,203,.12)}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:900px;margin:0 auto}
+.compare-col{border-radius:20px;padding:28px;border:1px solid var(--line)}
+.compare-col.bad{background:rgba(255,255,255,.025);border-color:rgba(255,255,255,.12)}
+.compare-col.good{background:radial-gradient(ellipse at 20% 0%,rgba(0,221,202,.12),transparent 45%),rgba(9,29,46,.8);border-color:rgba(0,221,202,.4)}
+.compare-col h3{font-size:20px;margin:0 0 16px}
+.compare-col ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.compare-col li{display:flex;gap:10px;font-size:14px;color:var(--muted)}
+.compare-col li:before{content:"×";color:#ff7a8a;font-weight:900;flex:0 0 18px}
+.compare-col.good li:before{content:"✓";color:var(--teal)}
+.owned-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.owned{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;transition:transform .25s,border-color .25s}
+.owned:hover{transform:translateY(-4px);border-color:rgba(0,221,202,.55)}
+.owned-icon{color:var(--teal);font-size:20px;margin-bottom:10px}
+.owned h3{font-size:16px;margin:0 0 6px}
+.owned p{font-size:13px;color:var(--muted);margin:0}
+.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.work-card{display:grid;grid-template-columns:140px 1fr;gap:18px;align-items:center;background:linear-gradient(145deg,#0c263b,#071625);border:1px solid var(--line);border-radius:18px;padding:20px;transition:transform .25s,border-color .25s}
+.work-card:hover{transform:translateY(-4px);border-color:rgba(0,221,202,.55)}
+.work-logo{display:flex;align-items:center;justify-content:center;min-height:70px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:12px}
+.work-logo img{max-height:44px;max-width:100%;width:auto;object-fit:contain}
+.work-info h3{font-size:17px;margin:0 0 5px}
+.work-info p{font-size:12px;color:var(--muted);margin:0 0 8px}
+.work-info a{font-size:12px;font-weight:800;color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.step{text-align:center;padding:18px;transition:transform .25s}
+.step:hover{transform:translateY(-4px)}
+.step-num{width:44px;height:44px;margin:0 auto 12px;border-radius:50%;border:1px solid rgba(0,221,202,.5);background:rgba(0,221,202,.08);color:var(--teal);display:grid;place-items:center;font-weight:900}
+.step h3{font-size:16px;margin:0 0 6px}
+.step p{font-size:13px;color:var(--muted);margin:0}
+.promise-box{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;padding:38px;border:1px solid rgba(0,221,202,.5);border-radius:24px;background:radial-gradient(ellipse at 85% 20%,rgba(0,221,202,.16),transparent 38%),linear-gradient(110deg,#0b263a,#071625);box-shadow:var(--shadow);transition:transform .25s}
+.promise-box:hover{transform:translateY(-3px)}
+.promise-box h2{font-size:clamp(26px,3.2vw,38px);line-height:1.1;letter-spacing:-1px;margin:8px 0 10px;max-width:760px}
+.promise-box p{color:var(--muted);margin:0;max-width:760px}
+.faq-list{max-width:820px;margin:0 auto;display:grid;gap:12px}
+.faq-item{border:1px solid var(--line);border-radius:14px;background:rgba(9,29,46,.6);padding:0 20px}
+.faq-item summary{cursor:pointer;font-weight:800;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:after{content:"+";color:var(--teal);font-size:1.3rem;font-weight:800}
+.faq-item[open] summary:after{content:"−"}
+.faq-item p{margin:0 0 18px;color:var(--muted);font-size:14px}
+.cta{padding:30px 0 80px}
+.cta-box{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:42px 46px;border:1px solid rgba(0,221,202,.55);border-radius:24px;background:radial-gradient(ellipse at 80% 20%,rgba(0,221,202,.17),transparent 35%),linear-gradient(110deg,#0b263a,#071625);box-shadow:var(--shadow);transition:transform .25s}
+.cta-box:hover{transform:translateY(-3px)}
+.cta-box h2{font-size:clamp(26px,3vw,38px);line-height:1.1;letter-spacing:-1px;margin:8px 0 10px;max-width:700px}
+.cta-box p{color:var(--muted);margin:0;max-width:700px}
+.cta-actions{display:flex;flex-wrap:wrap;gap:10px;flex-shrink:0}
+footer{border-top:1px solid rgba(91,180,203,.2);padding:28px 0 34px;background:rgba(3,12,22,.6);font-size:12px;color:var(--muted)}
+.footer-row{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.footer-brand{display:flex;align-items:center;gap:16px}
+.footer-brand img{height:28px;width:auto}
+.footer-links{display:flex;gap:18px;flex-wrap:wrap}
+.footer-links a:hover{color:var(--teal)}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:80;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 14px 35px rgba(0,0,0,.35);transition:transform .2s,box-shadow .2s}
+.wa-float:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.wa-float svg{width:28px;height:28px}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-visual{order:-1;max-width:460px;margin:0 auto}.problem-grid{grid-template-columns:1fr 1fr}.pillars{grid-template-columns:1fr}.owned-grid{grid-template-columns:1fr 1fr}.work-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.promise-box{grid-template-columns:1fr}.cta-box{display:block}.cta-actions{margin-top:20px}}
+@media(max-width:700px){.nav-links a:not(.btn){display:none}.section-head{text-align:left}.problem-grid{grid-template-columns:1fr}.owned-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.compare-grid{grid-template-columns:1fr}.work-card{grid-template-columns:110px 1fr}.cta-box{padding:30px 24px}.hero{padding-top:60px}.float-badge{font-size:10px;right:0}}
+@media(max-width:600px){.wa-float{right:14px;bottom:14px;width:52px;height:52px}.brand img{height:32px}}
+</style>
+</head>
+<body>
+<div class="ambient"></div>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="https://nerisatech.com/" aria-label="NerisaTech inicio"><img src="../assets/logo-nerisatech.webp" alt="NerisaTech" width="1164" height="197"></a>
+    <nav class="nav-links">
+      <a href="#problema">El problema</a>
+      <a href="#solucion">La solución</a>
+      <a href="#ejemplos">Ejemplos</a>
+      <a href="#proceso">Proceso</a>
+      <a class="btn btn-primary" href="#contacto">Quiero mi landing</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">Landing pages hechas a mano</div>
+      <h1>Tu negocio merece una página que se sienta <span>tuya.</span></h1>
+      <p class="hero-copy">Diseñamos landing pages únicas, cuidadas al detalle y enfocadas en que tus clientes te contacten. Sin plantillas repetidas. Sin depender del algoritmo.</p>
+      <div class="hero-actions">
+        <a class="btn btn-whatsapp" href="https://wa.me/523319074029?text=Hola%2C%20quiero%20una%20landing%20para%20mi%20negocio" target="_blank" rel="noopener">Quiero mi landing</a>
+        <a class="btn btn-outline" href="#ejemplos">Ver ejemplos</a>
+      </div>
+      <div class="hero-note">Hecho por <strong>Neri + Isa</strong> · Diseño único · Enfoque en conversión</div>
+    </div>
+    <div class="hero-visual">
+      <div class="browser">
+        <div class="browser-bar"><i></i><i></i><i></i></div>
+        <div class="browser-body">
+          <div class="browser-kicker">Tu marca aquí</div>
+          <div class="browser-title">Una landing que se sienta tuya</div>
+          <div class="browser-lines"><span></span><span></span><span></span></div>
+          <div class="browser-logos">
+            <img src="../assets/logo-urbanarte.webp" alt="UrbanArte">
+            <img src="../assets/logo-checador.svg" alt="Checador Web de NerisaTech">
+            <img src="../assets/logo-qrgames.svg" alt="QRGames">
+            <img src="../assets/logo-tools.svg" alt="NerisaTools">
+          </div>
+          <div class="browser-cta">Hablemos</div>
+        </div>
+      </div>
+      <div class="float-badge">100% hecha a mano</div>
+    </div>
+  </div>
+</section>
+
+<section id="problema" class="problem">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">El problema</div>
+      <h2>Estar solo en redes es construir sobre terreno prestado.</h2>
+      <p>Las redes son un canal, no tu casa. Si mañana cambia el algoritmo, desapareces. Si no tienes un espacio propio, compites con miles de perfiles que se ven igual.</p>
+    </div>
+    <div class="problem-grid">
+      <article class="problem-card"><div class="problem-num">01</div><h3>El algoritmo decide quién te ve</h3><p>Tu alcance cambia sin avisar. No controlas quién encuentra tu negocio.</p></article>
+      <article class="problem-card"><div class="problem-num">02</div><h3>Tu perfil se ve como miles</h3><p>Sin un espacio propio, es difícil que recuerden tu marca y por qué elegirte.</p></article>
+      <article class="problem-card"><div class="problem-num">03</div><h3>No tienes dónde vender</h3><p>Un perfil no es una página de ventas. Si el cliente no encuentra claridad, se va.</p></article>
+      <article class="problem-card"><div class="problem-num">04</div><h3>Cada día que esperas, alguien más avanza</h3><p>Tu competencia ya está construyendo su presencia. La pregunta no es si necesitas una web, sino cuándo vas a empezar.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="solucion">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">La solución</div>
+      <h2>Una landing propia, única y cuidada al detalle.</h2>
+      <p>No vendemos plantillas. Construimos el espacio digital de tu marca: diseño, textos y detalles pensados para que te vean, te recuerden y te contacten.</p>
+    </div>
+    <div class="pillars">
+      <article class="pillar">
+        <div class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+        <h3>Diseño único</h3>
+        <p>Nada de plantillas repetidas. Una página que se sienta tuya y refleje la personalidad de tu marca.</p>
+      </article>
+      <article class="pillar">
+        <div class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z"/><path d="M8 9h8M8 13h5"/></svg></div>
+        <h3>Copy con intención</h3>
+        <p>Textos claros que explican qué haces, para quién y por qué deberían elegirte.</p>
+      </article>
+      <article class="pillar">
+        <div class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l7 16 2-7 7-2Z"/></svg></div>
+        <h3>Detalles que convierten</h3>
+        <p>Velocidad, diseño mobile y llamadas a la acción en el lugar correcto para que te contacten.</p>
+      </article>
+    </div>
+    <div class="ai-box">
+      <div class="kicker">La diferencia</div>
+      <h3>La IA puede generar una página. Nosotros nos hacemos cargo de ella.</h3>
+      <p>La IA acelera el proceso, pero no conoce tu negocio, no cuida el detalle y no se hace responsable del resultado. Nosotros revisamos, evaluamos y ejecutamos de forma artesanal y personalizada. La tecnología nos da velocidad; el trato humano y la dedicación le dan sentido.</p>
+    </div>
+  </div>
+</section>
+
+<section class="compare">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">IA vs. trabajo humano</div>
+      <h2>No es lo mismo generar una página que crear una experiencia.</h2>
+      <p>La IA puede darte algo rápido. Nosotros te damos algo que se siente tuyo y que alguien revisó pensando en tu negocio.</p>
+    </div>
+    <div class="compare-grid">
+      <article class="compare-col bad">
+        <h3>Página generada con IA</h3>
+        <ul>
+          <li>Estructura y textos repetidos</li>
+          <li>Sin revisión humana</li>
+          <li>Se siente genérica</li>
+          <li>Rápida de generar, fácil de olvidar</li>
+          <li>Nadie responde por el resultado</li>
+        </ul>
+      </article>
+      <article class="compare-col good">
+        <h3>Landing NerisaTech</h3>
+        <ul>
+          <li>Diseño y copy pensados para tu marca</li>
+          <li>Revisión y ajustes contigo</li>
+          <li>Se siente tuya</li>
+          <li>Rápida de cargar y enfocada en conversión</li>
+          <li>Neri + Isa contigo de principio a fin</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="owned-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Tu web propia vs. vivir en redes</div>
+      <h2>Las redes te descubren. Tu web te recuerda.</h2>
+      <p>Quedarte solo con redes es dejar tu presencia en manos de alguien más. Una web propia es el único lugar donde tú decides qué se ve, qué se vende y cómo se recuerda tu marca.</p>
+    </div>
+    <div class="owned-grid">
+      <article class="owned"><div class="owned-icon">◆</div><h3>Eres dueño de tu espacio</h3><p>Tu contenido no depende de las reglas de una plataforma.</p></article>
+      <article class="owned"><div class="owned-icon">⌕</div><h3>Apareces en Google</h3><p>Tus clientes pueden encontrarte cuando buscan lo que ofreces.</p></article>
+      <article class="owned"><div class="owned-icon">◈</div><h3>Controlas la experiencia</h3><p>Tú decides qué se ve, en qué orden y qué debe hacer el visitante.</p></article>
+      <article class="owned"><div class="owned-icon">▮</div><h3>Mides y mejoras</h3><p>Sabes qué funciona y puedes ajustar sin empezar de cero.</p></article>
+      <article class="owned"><div class="owned-icon">◷</div><h3>Disponible 24/7</h3><p>Tu página trabaja incluso cuando no estás conectado.</p></article>
+      <article class="owned"><div class="owned-icon">∞</div><h3>No dependes del algoritmo</h3><p>Un cambio de reglas no borra tu presencia.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="ejemplos" class="work">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Ejemplos</div>
+      <h2>Lo que hemos construido</h2>
+      <p>Cada proyecto es distinto. Estos son algunos de los espacios que hemos creado para marcas, productos e ideas.</p>
+    </div>
+    <div class="work-grid">
+      <article class="work-card"><div class="work-logo"><img src="../assets/logo-urbanarte.webp" alt="UrbanArte"></div><div class="work-info"><h3>UrbanArte</h3><p>Landing inmobiliaria con catálogo, asesoría y contacto directo.</p><a href="https://urbanarte.com.mx" target="_blank" rel="noopener">Ver proyecto</a></div></article>
+      <article class="work-card"><div class="work-logo"><img src="../assets/logo-checador.svg" alt="Checador Web de NerisaTech"></div><div class="work-info"><h3>Checador Web</h3><p>Control de asistencia con video, cadena de custodia y WebAuthn.</p><a href="https://nerisatech.com/checador/" target="_blank" rel="noopener">Ver proyecto</a></div></article>
+      <article class="work-card"><div class="work-logo"><img src="../assets/logo-qrgames.svg" alt="QRGames"></div><div class="work-info"><h3>QRGames</h3><p>Experiencias interactivas con QR para eventos y activaciones.</p><a href="https://nerisatech.com/QRGames/" target="_blank" rel="noopener">Ver proyecto</a></div></article>
+      <article class="work-card"><div class="work-logo"><img src="../assets/logo-tools.svg" alt="NerisaTools"></div><div class="work-info"><h3>Tools</h3><p>Herramientas digitales gratuitas para el día a día.</p><a href="https://tools.nerisatech.com" target="_blank" rel="noopener">Ver proyecto</a></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="proceso" class="process">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Proceso</div>
+      <h2>Así trabajamos</h2>
+      <p>Sin fórmulas rígidas. Escuchamos, diseñamos y construimos contigo.</p>
+    </div>
+    <div class="steps">
+      <article class="step"><div class="step-num">1</div><h3>Escuchamos</h3><p>Entendemos tu negocio, tu cliente ideal y lo que quieres lograr.</p></article>
+      <article class="step"><div class="step-num">2</div><h3>Diseñamos</h3><p>Proponemos estructura, diseño y textos pensados para convertir.</p></article>
+      <article class="step"><div class="step-num">3</div><h3>Construimos</h3><p>Desarrollamos, revisamos detalles y ajustamos contigo.</p></article>
+      <article class="step"><div class="step-num">4</div><h3>Lanzamos</h3><p>Publicamos, medimos y te acompañamos en el arranque.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="promise">
+  <div class="container">
+    <div class="promise-box">
+      <div>
+        <div class="kicker">Nuestra promesa</div>
+        <h2>Una landing que se sienta tuya, cuidada al detalle y lista para convertir.</h2>
+        <p>Si algo no te convence, lo ajustamos contigo. No entregamos una plantilla y desaparecemos: nos quedamos para que el resultado sea el que necesitas.</p>
+      </div>
+      <a class="btn btn-primary" href="#contacto">Quiero empezar</a>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Preguntas frecuentes</div>
+      <h2>Resolvemos tus dudas</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item"><summary>¿Cuánto tarda una landing?</summary><p>Depende del alcance. Una landing sencilla suele tomar entre 1 y 2 semanas. Antes de empezar te damos un plan claro con fechas.</p></details>
+      <details class="faq-item"><summary>¿Cuánto cuesta?</summary><p>Cada proyecto se cotiza según lo que necesitas. Cuéntanos tu idea y te enviamos una propuesta sin compromiso.</p></details>
+      <details class="faq-item"><summary>¿Necesito dominio y hosting?</summary><p>Te ayudamos con dominio, hosting y publicación. Si ya tienes, trabajamos con lo que tengas.</p></details>
+      <details class="faq-item"><summary>¿Puedo usar mis redes sociales?</summary><p>Sí. Tu landing y tus redes se complementan: la landing es tu casa y las redes son los canales para invitar gente a ella.</p></details>
+      <details class="faq-item"><summary>¿Qué pasa si no me gusta el diseño?</summary><p>Trabajamos contigo por etapas. Si algo no te convence, lo ajustamos antes de publicar.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="cta">
+  <div class="container">
+    <div class="cta-box">
+      <div>
+        <div class="kicker">El siguiente paso</div>
+        <h2>No dejes que tu negocio se quede atrás.</h2>
+        <p>Mientras lo piensas, tu competencia ya está construyendo su espacio. Hablemos de tu landing.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-whatsapp" href="https://wa.me/523319074029?text=Hola%2C%20quiero%20una%20landing%20para%20mi%20negocio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> WhatsApp</a>
+        <a class="btn btn-outline btn-email" href="mailto:hola@nerisatech.com?subject=Quiero%20una%20landing%20para%20mi%20negocio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> Email</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container footer-row">
+    <div class="footer-brand"><img src="../assets/logo-nerisatech.webp" alt="NerisaTech"><span>Landing pages a medida por Neri + Isa</span></div>
+    <nav class="footer-links"><a href="https://nerisatech.com/">NerisaTech</a><a href="#ejemplos">Ejemplos</a><a href="#contacto">Contacto</a><a href="https://wa.me/523319074029" target="_blank" rel="noopener">WhatsApp</a></nav>
+    <div>© 2026 Nerisa Tech. Todos los derechos reservados.</div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/523319074029?text=Hola%2C%20quiero%20una%20landing%20para%20mi%20negocio" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" title="WhatsApp: +52 33 1907 4029"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "Landing pages a medida",
+      "serviceType": "Diseño y desarrollo de landing pages",
+      "description": "Diseño y desarrollo de landing pages únicas, cuidadas al detalle y enfocadas en conversión.",
+      "url": "https://nerisatech.com/landing-pages/",
+      "provider": {"@type": "Organization", "name": "NerisaTech", "url": "https://nerisatech.com/"},
+      "areaServed": "México"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "¿Cuánto tarda una landing?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del alcance. Una landing sencilla suele tomar entre 1 y 2 semanas. Antes de empezar te damos un plan claro con fechas."}},
+        {"@type": "Question", "name": "¿Cuánto cuesta?", "acceptedAnswer": {"@type": "Answer", "text": "Cada proyecto se cotiza según lo que necesitas. Cuéntanos tu idea y te enviamos una propuesta sin compromiso."}},
+        {"@type": "Question", "name": "¿Necesito dominio y hosting?", "acceptedAnswer": {"@type": "Answer", "text": "Te ayudamos con dominio, hosting y publicación. Si ya tienes, trabajamos con lo que tengas."}},
+        {"@type": "Question", "name": "¿Puedo usar mis redes sociales?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Tu landing y tus redes se complementan: la landing es tu casa y las redes son los canales para invitar gente a ella."}},
+        {"@type": "Question", "name": "¿Qué pasa si no me gusta el diseño?", "acceptedAnswer": {"@type": "Answer", "text": "Trabajamos contigo por etapas. Si algo no te convence, lo ajustamos antes de publicar."}}
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
