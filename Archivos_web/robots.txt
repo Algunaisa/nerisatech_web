@@ -4,3 +4,4 @@ Disallow: /isa/analytics/
 Disallow: /gdlmrclean/
 
 Sitemap: https://nerisatech.com/sitemap.xml
+Sitemap: https://nerisatech.com/video-sitemap.xml

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://nerisatech.com/checador/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://nerisatech.com/checador/assets/video-presente-thumb.jpg</video:thumbnail_loc>
+      <video:title>Checador Web de NerisaTech: registro de asistencia y reportes</video:title>
+      <video:description>Mira cómo un empleado registra su entrada y cómo Recursos Humanos consulta y exporta la información.</video:description>
+      <video:content_loc>https://nerisatech.com/checador/assets/video-presente.mp4</video:content_loc>
+      <video:duration>125</video:duration>
+      <video:publication_date>2026-12-03T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:uploader info="https://nerisatech.com/">NerisaTech</video:uploader>
+    </video:video>
+  </url>
+</urlset>
