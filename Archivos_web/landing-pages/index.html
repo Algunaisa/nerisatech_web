@@ -26,7 +26,7 @@
 <style>
 :root{--bg:#06111f;--bg2:#081a2b;--panel:#0a1d2e;--teal:#00ddca;--teal2:#00aebd;--pink:#ff9bc9;--white:#f4f8fb;--muted:#a9bac7;--line:rgba(91,180,203,.27);--shadow:0 24px 70px rgba(0,0,0,.35);--radius:22px}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--white);font-family:"DM Sans",system-ui,sans-serif;line-height:1.6;overflow-x:hidden}a{color:inherit;text-decoration:none}img{max-width:100%}
-.ambient{position:fixed;inset:0;pointer-events:none;z-index:-2;background:radial-gradient(ellipse at 78% 12%,rgba(0,183,183,.13),transparent 34%),radial-gradient(ellipse at 10% 70%,rgba(255,122,182,.07),transparent 34%),linear-gradient(180deg,#06111f,#071625 55%,#06111f)}
+.ambient{position:fixed;inset:0;pointer-events:none;z-index:-2;background:radial-gradient(ellipse at 78% 12%,rgba(0,183,183,.13),transparent 34%),radial-gradient(ellipse at 10% 70%,rgba(255,122,182,.07),transparent 34%),linear-gradient(180deg,#06111f,#071625 55%,#06111f)}.ambient:before,.ambient:after{content:"";position:absolute;border-radius:50%;filter:blur(60px);opacity:.45;animation:drift 16s ease-in-out infinite alternate}.ambient:before{width:420px;height:420px;background:rgba(0,221,202,.10);top:-80px;right:8%}.ambient:after{width:380px;height:380px;background:rgba(255,122,182,.08);bottom:8%;left:-80px;animation-delay:-7s}@keyframes drift{to{transform:translate3d(-30px,40px,0)}}
 .container{width:min(1160px,calc(100% - 44px));margin:auto}
 .site-header{position:sticky;top:0;z-index:50;background:rgba(5,16,29,.84);backdrop-filter:blur(18px);border-bottom:1px solid rgba(0,221,202,.13)}
 .nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
@@ -51,7 +51,7 @@ h1 span{color:var(--teal)}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
 .hero-note{margin-top:18px;font-size:12px;color:var(--muted)}
 .hero-note strong{color:var(--white)}
-.hero-visual{position:relative;display:flex;justify-content:center}
+.hero-visual{position:relative;display:flex;justify-content:center}.hero-image{position:relative;width:100%;max-width:560px;border-radius:26px;overflow:hidden;border:1px solid rgba(0,221,202,.35);box-shadow:var(--shadow);animation:float 7s ease-in-out infinite}.hero-image img{display:block;width:100%;height:auto;transform:scale(1.02)}.floating-logo{position:absolute;z-index:3;display:flex;align-items:center;justify-content:center;padding:10px 14px;background:rgba(5,19,33,.94);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 30px rgba(0,0,0,.35);animation:float 6s ease-in-out infinite}.floating-logo img{height:26px;width:auto;display:block}.fl-1{top:8%;left:-18px;animation-delay:-1s}.fl-2{bottom:16%;right:-18px;animation-delay:-3s}.fl-3{bottom:-14px;left:10%;animation-delay:-2s}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 .browser{width:100%;max-width:520px;background:linear-gradient(145deg,#0c263b,#071625);border:1px solid rgba(0,221,202,.35);border-radius:24px;box-shadow:var(--shadow);overflow:hidden;transform:rotate(-1.2deg)}
 .browser-bar{height:36px;background:rgba(255,255,255,.06);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:0 14px}
 .browser-bar i{width:8px;height:8px;border-radius:50%;background:#5b8094;display:block}
@@ -64,13 +64,13 @@ h1 span{color:var(--teal)}
 .browser-logos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0}
 .browser-logos img{height:24px;width:100%;object-fit:contain;background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:10px;padding:7px 10px}
 .browser-cta{display:inline-flex;background:var(--teal);color:#03131c;padding:8px 14px;border-radius:9px;font-size:12px;font-weight:800}
-.float-badge{position:absolute;right:-8px;bottom:18px;background:linear-gradient(110deg,#ff9bc9,#ffd7e8);color:#2a0b1a;font-size:11px;font-weight:900;padding:10px 14px;border-radius:999px;box-shadow:0 14px 30px rgba(0,0,0,.3);transform:rotate(2deg)}
+.float-badge{position:absolute;top:16px;right:-10px;z-index:4;background:linear-gradient(110deg,#ff9bc9,#ffd7e8);color:#2a0b1a;font-size:11px;font-weight:900;padding:10px 14px;border-radius:999px;box-shadow:0 14px 30px rgba(0,0,0,.3);animation:float 5s ease-in-out infinite}
 section{padding:82px 0;position:relative}
 .section-head{max-width:760px;margin:0 auto 42px;text-align:center}
 .kicker{color:var(--pink);font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
 .section-head h2{font-size:clamp(30px,4vw,46px);line-height:1.08;letter-spacing:-1.5px;margin:10px 0 14px}
 .section-head p{color:var(--muted);margin:0}
-.problem{background:linear-gradient(180deg,rgba(7,25,42,.5),rgba(5,19,33,.2));border-top:1px solid rgba(91,180,203,.12);border-bottom:1px solid rgba(91,180,203,.12)}
+.logo-strip{overflow:hidden;border-top:1px solid rgba(91,180,203,.12);border-bottom:1px solid rgba(91,180,203,.12);background:rgba(5,19,33,.38);padding:16px 0}.logo-track{display:flex;align-items:center;gap:54px;width:max-content;animation:marquee 28s linear infinite}.logo-track img{height:24px;width:auto;opacity:.62;filter:grayscale(1)}.logo-strip:hover .logo-track{animation-play-state:paused}@keyframes marquee{to{transform:translateX(-50%)}}.problem{background:linear-gradient(180deg,rgba(7,25,42,.5),rgba(5,19,33,.2));border-top:1px solid rgba(91,180,203,.12);border-bottom:1px solid rgba(91,180,203,.12)}
 .problem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .problem-card{background:linear-gradient(145deg,rgba(12,37,57,.82),rgba(5,19,32,.88));border:1px solid rgba(73,169,196,.35);border-radius:18px;padding:24px;transition:transform .25s,border-color .25s}
 .problem-card:hover{transform:translateY(-4px);border-color:rgba(255,122,182,.55)}
@@ -105,10 +105,14 @@ section{padding:82px 0;position:relative}
 .owned h3{font-size:16px;margin:0 0 6px}
 .owned p{font-size:13px;color:var(--muted);margin:0}
 .work-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.work-card{display:grid;grid-template-columns:140px 1fr;gap:18px;align-items:center;background:linear-gradient(145deg,#0c263b,#071625);border:1px solid var(--line);border-radius:18px;padding:20px;transition:transform .25s,border-color .25s}
+.work-card{display:flex;flex-direction:column;background:linear-gradient(145deg,#0c263b,#071625);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .25s,border-color .25s}
 .work-card:hover{transform:translateY(-4px);border-color:rgba(0,221,202,.55)}
-.work-logo{display:flex;align-items:center;justify-content:center;min-height:70px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:12px}
-.work-logo img{max-height:44px;max-width:100%;width:auto;object-fit:contain}
+.work-media{height:170px;background:#0b1b2c;overflow:hidden}
+.work-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s}.work-media.contain img{object-fit:contain;padding:10px}
+.work-card:hover .work-media img{transform:scale(1.06)}
+.work-info{padding:20px}
+.work-logo-inline{height:28px;display:flex;align-items:center;margin-bottom:8px}
+.work-logo-inline img{max-height:28px;width:auto;max-width:70%;object-fit:contain}
 .work-info h3{font-size:17px;margin:0 0 5px}
 .work-info p{font-size:12px;color:var(--muted);margin:0 0 8px}
 .work-info a{font-size:12px;font-weight:800;color:var(--teal)}
@@ -144,8 +148,8 @@ footer{border-top:1px solid rgba(91,180,203,.2);padding:28px 0 34px;background:r
 .wa-float{position:fixed;right:18px;bottom:18px;z-index:80;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 14px 35px rgba(0,0,0,.35);transition:transform .2s,box-shadow .2s}
 .wa-float:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 18px 40px rgba(0,0,0,.4)}
 .wa-float svg{width:28px;height:28px}
-@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-visual{order:-1;max-width:460px;margin:0 auto}.problem-grid{grid-template-columns:1fr 1fr}.pillars{grid-template-columns:1fr}.owned-grid{grid-template-columns:1fr 1fr}.work-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.promise-box{grid-template-columns:1fr}.cta-box{display:block}.cta-actions{margin-top:20px}}
-@media(max-width:700px){.nav-links a:not(.btn){display:none}.section-head{text-align:left}.problem-grid{grid-template-columns:1fr}.owned-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.compare-grid{grid-template-columns:1fr}.work-card{grid-template-columns:110px 1fr}.cta-box{padding:30px 24px}.hero{padding-top:60px}.float-badge{font-size:10px;right:0}}
+.reveal{opacity:0;translate:0 26px;transition:opacity .7s ease,translate .7s ease}.reveal.is-visible{opacity:1;translate:0 0}@media(prefers-reduced-motion:reduce){.hero-image,.floating-logo,.float-badge,.logo-track,.ambient:before,.ambient:after{animation:none}.reveal{opacity:1;translate:none;transition:none}}@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-visual{order:-1;max-width:460px;margin:0 auto}.problem-grid{grid-template-columns:1fr 1fr}.pillars{grid-template-columns:1fr}.owned-grid{grid-template-columns:1fr 1fr}.work-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.promise-box{grid-template-columns:1fr}.cta-box{display:block}.cta-actions{margin-top:20px}}
+@media(max-width:700px){.nav-links a:not(.btn){display:none}.section-head{text-align:left}.problem-grid{grid-template-columns:1fr}.owned-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.compare-grid{grid-template-columns:1fr}.work-media{height:150px}.cta-box{padding:30px 24px}.hero{padding-top:60px}.float-badge{font-size:10px;right:0}.floating-logo{display:none}}
 @media(max-width:600px){.wa-float{right:14px;bottom:14px;width:52px;height:52px}.brand img{height:32px}}
 </style>
 </head>
@@ -179,25 +183,27 @@ footer{border-top:1px solid rgba(91,180,203,.2);padding:28px 0 34px;background:r
       <div class="hero-note">Hecho por <strong>Neri + Isa</strong> · Diseño único · Enfoque en conversión</div>
     </div>
     <div class="hero-visual">
-      <div class="browser">
-        <div class="browser-bar"><i></i><i></i><i></i></div>
-        <div class="browser-body">
-          <div class="browser-kicker">Tu marca aquí</div>
-          <div class="browser-title">Una landing que se sienta tuya</div>
-          <div class="browser-lines"><span></span><span></span><span></span></div>
-          <div class="browser-logos">
-            <img src="../assets/logo-urbanarte.webp" alt="UrbanArte">
-            <img src="../assets/logo-checador.svg" alt="Checador Web de NerisaTech">
-            <img src="../assets/logo-qrgames.svg" alt="QRGames">
-            <img src="../assets/logo-tools.svg" alt="NerisaTools">
-          </div>
-          <div class="browser-cta">Hablemos</div>
-        </div>
-      </div>
+      <div class="hero-image"><img src="../assets/hero-visual.webp" alt="Diseño de una landing page en laptop y dispositivos" width="799" height="250"></div>
+      <div class="floating-logo fl-1"><img src="../assets/logo-checador.svg" alt="Checador Web de NerisaTech"></div>
+      <div class="floating-logo fl-2"><img src="../assets/logo-qrgames.svg" alt="QRGames"></div>
+      <div class="floating-logo fl-3"><img src="../assets/logo-urbanarte.webp" alt="UrbanArte"></div>
       <div class="float-badge">100% hecha a mano</div>
     </div>
   </div>
 </section>
+
+<div class="logo-strip" aria-hidden="true">
+  <div class="logo-track">
+    <img src="../assets/logo-urbanarte.webp" alt="">
+    <img src="../assets/logo-checador.svg" alt="">
+    <img src="../assets/logo-qrgames.svg" alt="">
+    <img src="../assets/logo-tools.svg" alt="">
+    <img src="../assets/logo-urbanarte.webp" alt="">
+    <img src="../assets/logo-checador.svg" alt="">
+    <img src="../assets/logo-qrgames.svg" alt="">
+    <img src="../assets/logo-tools.svg" alt="">
+  </div>
+</div>
 
 <section id="problema" class="problem">
   <div class="container">
@@ -305,10 +311,22 @@ footer{border-top:1px solid rgba(91,180,203,.2);padding:28px 0 34px;background:r
       <p>Cada proyecto es distinto. Estos son algunos de los espacios que hemos creado para marcas, productos e ideas.</p>
     </div>
     <div class="work-grid">
-      <article class="work-card"><div class="work-logo"><img src="../assets/logo-urbanarte.webp" alt="UrbanArte"></div><div class="work-info"><h3>UrbanArte</h3><p>Landing inmobiliaria con catálogo, asesoría y contacto directo.</p><a href="https://urbanarte.com.mx" target="_blank" rel="noopener">Ver proyecto</a></div></article>
-      <article class="work-card"><div class="work-logo"><img src="../assets/logo-checador.svg" alt="Checador Web de NerisaTech"></div><div class="work-info"><h3>Checador Web</h3><p>Control de asistencia con video, cadena de custodia y WebAuthn.</p><a href="https://nerisatech.com/checador/" target="_blank" rel="noopener">Ver proyecto</a></div></article>
-      <article class="work-card"><div class="work-logo"><img src="../assets/logo-qrgames.svg" alt="QRGames"></div><div class="work-info"><h3>QRGames</h3><p>Experiencias interactivas con QR para eventos y activaciones.</p><a href="https://nerisatech.com/QRGames/" target="_blank" rel="noopener">Ver proyecto</a></div></article>
-      <article class="work-card"><div class="work-logo"><img src="../assets/logo-tools.svg" alt="NerisaTools"></div><div class="work-info"><h3>Tools</h3><p>Herramientas digitales gratuitas para el día a día.</p><a href="https://tools.nerisatech.com" target="_blank" rel="noopener">Ver proyecto</a></div></article>
+      <article class="work-card">
+        <div class="work-media"><img src="assets/urbanarte-preview.webp" alt="Vista previa de la landing de UrbanArte" width="900" height="506" loading="eager"></div>
+        <div class="work-info"><div class="work-logo-inline"><img src="../assets/logo-urbanarte.webp" alt="UrbanArte"></div><h3>UrbanArte</h3><p>Landing inmobiliaria con catálogo, asesoría y contacto directo.</p><a href="https://urbanarte.com.mx" target="_blank" rel="noopener">Ver proyecto</a></div>
+      </article>
+      <article class="work-card">
+        <div class="work-media contain"><img src="../assets/proyecto-presente.svg" alt="Vista previa del panel del Checador Web" loading="eager"></div>
+        <div class="work-info"><div class="work-logo-inline"><img src="../assets/logo-checador.svg" alt="Checador Web de NerisaTech"></div><h3>Checador Web</h3><p>Control de asistencia con video, cadena de custodia y WebAuthn.</p><a href="https://nerisatech.com/checador/" target="_blank" rel="noopener">Ver proyecto</a></div>
+      </article>
+      <article class="work-card">
+        <div class="work-media contain"><img src="../assets/proyecto-qrgames.svg" alt="Vista previa de la experiencia QRGames" loading="eager"></div>
+        <div class="work-info"><div class="work-logo-inline"><img src="../assets/logo-qrgames.svg" alt="QRGames"></div><h3>QRGames</h3><p>Experiencias interactivas con QR para eventos y activaciones.</p><a href="https://nerisatech.com/QRGames/" target="_blank" rel="noopener">Ver proyecto</a></div>
+      </article>
+      <article class="work-card">
+        <div class="work-media contain"><img src="../assets/proyecto-tools.svg" alt="Vista previa de NerisaTools" loading="eager"></div>
+        <div class="work-info"><div class="work-logo-inline"><img src="../assets/logo-tools.svg" alt="NerisaTools"></div><h3>Tools</h3><p>Herramientas digitales gratuitas para el día a día.</p><a href="https://tools.nerisatech.com" target="_blank" rel="noopener">Ver proyecto</a></div>
+      </article>
     </div>
   </div>
 </section>
@@ -410,6 +428,43 @@ footer{border-top:1px solid rgba(91,180,203,.2);padding:28px 0 34px;background:r
     }
   ]
 }
+</script>
+<script>
+(() => {
+  const els = [...document.querySelectorAll('.section-head, .problem-card, .pillar, .ai-box, .compare-col, .owned, .work-card, .step, .promise-box, .faq-item, .cta-box')];
+  if (!els.length) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  els.forEach(el => el.classList.add('reveal'));
+  if (reduce || !('IntersectionObserver' in window)) {
+    els.forEach(el => el.classList.add('is-visible'));
+    return;
+  }
+  els.forEach(el => {
+    const siblings = [...el.parentElement.children].filter(s => s.classList.contains('reveal'));
+    const idx = siblings.indexOf(el);
+    if (idx > 0) el.style.transitionDelay = `${Math.min(idx * 0.06, 0.24)}s`;
+  });
+  function revealInView() {
+    const vh = window.innerHeight;
+    els.forEach(el => {
+      if (el.classList.contains('is-visible')) return;
+      const r = el.getBoundingClientRect();
+      if (r.top < vh - 40 && r.bottom > 0) el.classList.add('is-visible');
+    });
+  }
+  window.addEventListener('scroll', revealInView, { passive: true });
+  window.addEventListener('resize', revealInView);
+  revealInView();
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(el => io.observe(el));
+})();
 </script>
 </body>
 </html>
