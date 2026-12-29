@@ -96,6 +96,7 @@ python deploy.py upload index.html ads.txt      # subir archivos concretos (ruta
 ```
 
 - El script nunca borra archivos del servidor.
+- La página 404 personalizada vive en `Archivos_web/404.html`. Las rutas inexistentes las atiende la app Node del hosting (`hbuilds/current/nodejs/server.js`), que sirve ese archivo con estatus 404. Si la app se reconstruye desde hbuilds, hay que conservar ese manejador.
 - La antigua ruta `/presente/` redirige con 301 a `/checador/`.
 - `QRGames/index.html` está protegido: la versión del servidor es más nueva. Sincronízala antes de subirla.
 - El subdominio `tools.nerisatech.com` se publica desde el repo `Tools` (`C:\Repo\Tools`).

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06111f">
+<title>Página no encontrada (404) | NerisaTech</title>
+<meta name="description" content="La página que buscas no existe o cambió de lugar. Vuelve al inicio de NerisaTech y sigue navegando.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06111f;--panel:#0a1d2e;--teal:#00ddca;--pink:#ff9bc9;--white:#f4f8fb;--muted:#a9bac7;--line:rgba(91,180,203,.27);--shadow:0 24px 70px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--white);font-family:"DM Sans",system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+.ambient{position:fixed;inset:0;pointer-events:none;z-index:-2;background:radial-gradient(ellipse at 78% 12%,rgba(0,183,183,.13),transparent 34%),radial-gradient(ellipse at 10% 70%,rgba(255,122,182,.07),transparent 34%),linear-gradient(180deg,#06111f,#071625 55%,#06111f)}
+.ambient:before,.ambient:after{content:"";position:absolute;border-radius:50%;filter:blur(60px);opacity:.45;animation:drift 16s ease-in-out infinite alternate}
+.ambient:before{width:420px;height:420px;background:rgba(0,221,202,.10);top:-80px;right:8%}
+.ambient:after{width:380px;height:380px;background:rgba(255,122,182,.08);bottom:8%;left:-80px;animation-delay:-7s}
+@keyframes drift{to{transform:translate3d(-30px,40px,0)}}
+.container{width:min(1040px,calc(100% - 44px));margin:auto}
+.site-header{position:sticky;top:0;z-index:50;background:rgba(5,16,29,.84);backdrop-filter:blur(18px);border-bottom:1px solid rgba(0,221,202,.13)}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand img{height:38px;width:auto;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 21px;border-radius:12px;font-weight:800;font-size:14px;border:1px solid transparent;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;text-align:center}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(110deg,#00e8d2,#00bfc8);color:#03131c;box-shadow:0 10px 30px rgba(0,221,202,.18)}
+.btn-outline{border-color:rgba(0,221,202,.65);color:#f3fbfc;background:rgba(4,20,32,.42)}
+.btn-outline:hover{background:rgba(0,221,202,.09)}
+.btn-whatsapp{background:#25d366;color:#062b18;box-shadow:0 10px 25px rgba(37,211,102,.25)}
+.btn-whatsapp:hover{box-shadow:0 14px 30px rgba(37,211,102,.35)}
+.btn svg{width:18px;height:18px;flex-shrink:0}
+main{flex:1;display:flex;align-items:center;padding:58px 0 50px}
+.hero-404{text-align:center;max-width:780px;margin:0 auto}
+.visual{position:relative;display:grid;place-items:center;min-height:240px;margin-bottom:8px}
+.radar{position:absolute;width:230px;height:230px;border-radius:50%;border:1px solid rgba(0,221,202,.26);display:grid;place-items:center}
+.radar:before{content:"";position:absolute;inset:30px;border-radius:50%;border:1px dashed rgba(0,221,202,.28)}
+.radar:after{content:"";position:absolute;inset:66px;border-radius:50%;border:1px solid rgba(0,221,202,.2)}
+.radar-sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(0,221,202,.22),transparent 32%);animation:spin 9s linear infinite;mask:radial-gradient(circle,transparent 28%,#000 29%);-webkit-mask:radial-gradient(circle,transparent 28%,#000 29%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.code-404{position:relative;z-index:1;font-size:clamp(92px,17vw,150px);font-weight:800;line-height:.9;letter-spacing:-6px;background:linear-gradient(180deg,#f4f8fb 18%,#00ddca 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 14px 34px rgba(0,221,202,.18));animation:floaty 6s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.badge-404{position:absolute;z-index:2;left:50%;bottom:6px;translate:-50% 0;background:linear-gradient(110deg,#ff9bc9,#ffd7e8);color:#2a0b1a;font-size:11px;font-weight:900;letter-spacing:.3px;padding:8px 15px;border-radius:999px;box-shadow:0 12px 28px rgba(0,0,0,.32);white-space:nowrap}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:2px;color:var(--teal);font-size:11px;font-weight:800;margin-top:14px}
+.eyebrow:before,.eyebrow:after{content:"";width:28px;height:3px;background:var(--teal);box-shadow:0 0 14px var(--teal)}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.06;letter-spacing:-1.8px;margin:14px 0 16px;font-weight:800;text-wrap:balance}
+h1 span{color:var(--teal)}
+.lead{color:#c2d0d9;font-size:17px;max-width:600px;margin:0 auto 28px}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.quick{margin-top:52px}
+.quick-title{font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:var(--pink);margin-bottom:16px}
+.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:left}
+.quick-card{display:flex;gap:14px;align-items:flex-start;background:linear-gradient(145deg,rgba(12,37,57,.82),rgba(5,19,32,.88));border:1px solid rgba(73,169,196,.35);border-radius:18px;padding:20px;transition:transform .25s,border-color .25s}
+.quick-card:hover{transform:translateY(-4px);border-color:rgba(0,221,202,.55)}
+.quick-icon{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:rgba(0,221,202,.1);color:var(--teal);display:grid;place-items:center}
+.quick-icon svg{width:22px;height:22px}
+.quick-card h2{font-size:15px;margin:0 0 4px;line-height:1.25}
+.quick-card p{font-size:12px;color:var(--muted);margin:0;line-height:1.45}
+footer{border-top:1px solid rgba(91,180,203,.2);padding:24px 0 30px;background:rgba(3,12,22,.6);font-size:12px;color:var(--muted)}
+.footer-row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.footer-brand{display:flex;align-items:center;gap:14px}
+.footer-brand img{height:26px;width:auto}
+.footer-links{display:flex;gap:18px;flex-wrap:wrap}
+.footer-links a:hover{color:var(--teal)}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:80;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 14px 35px rgba(0,0,0,.35);transition:transform .2s,box-shadow .2s}
+.wa-float:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.wa-float svg{width:28px;height:28px}
+@media(prefers-reduced-motion:reduce){.ambient:before,.ambient:after,.radar-sweep,.code-404{animation:none}}
+@media(max-width:900px){.quick-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.container{width:min(100% - 34px,560px)}.nav{height:68px}.brand img{height:32px}.nav .btn{padding:10px 15px;font-size:13px}.visual{min-height:200px}.radar{width:190px;height:190px}.radar:before{inset:24px}.radar:after{inset:54px}.quick-card{padding:17px}main{padding:44px 0 42px}.wa-float{right:14px;bottom:14px;width:52px;height:52px}}
+</style>
+</head>
+<body>
+<div class="ambient"></div>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="https://nerisatech.com/" aria-label="NerisaTech inicio"><img src="/assets/logo-nerisatech.webp" alt="NerisaTech" width="1164" height="197"></a>
+    <a class="btn btn-outline" href="https://nerisatech.com/">Ir al inicio</a>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <section class="hero-404" aria-labelledby="titulo-404">
+      <div class="visual" aria-hidden="true">
+        <div class="radar"><div class="radar-sweep"></div></div>
+        <div class="code-404">404</div>
+        <div class="badge-404">Ruta no encontrada</div>
+      </div>
+      <div class="eyebrow">Error 404</div>
+      <h1 id="titulo-404">Ups, esta página se perdió <span>en el camino</span></h1>
+      <p class="lead">La dirección que buscas no existe, cambió de lugar o el enlace está roto. No te preocupes: podemos ayudarte a volver a navegar.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://nerisatech.com/">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+          Volver al inicio
+        </a>
+        <a class="btn btn-whatsapp" href="https://wa.me/523319074029?text=Hola%2C%20llegu%C3%A9%20a%20una%20p%C3%A1gina%20que%20no%20existe%20en%20NerisaTech" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Escríbenos por WhatsApp
+        </a>
+      </div>
+
+      <div class="quick">
+        <div class="quick-title">También puedes visitar</div>
+        <div class="quick-grid">
+          <a class="quick-card" href="https://nerisatech.com/landing-pages/">
+            <div class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 14h6"/></svg></div>
+            <div><h2>Landing Pages</h2><p>Páginas a medida para que tu negocio te contacten.</p></div>
+          </a>
+          <a class="quick-card" href="https://nerisatech.com/checador/">
+            <div class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+            <div><h2>Checador Web</h2><p>Registro de entrada y salida con ubicación.</p></div>
+          </a>
+          <a class="quick-card" href="https://nerisatech.com/QRGames/">
+            <div class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h7"/></svg></div>
+            <div><h2>QRGames</h2><p>Experiencias interactivas con códigos QR.</p></div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="container footer-row">
+    <div class="footer-brand"><img src="/assets/logo-nerisatech.webp" alt="NerisaTech"><span>Navegando ideas, creando tecnología.</span></div>
+    <nav class="footer-links" aria-label="Enlaces del pie">
+      <a href="https://nerisatech.com/">Inicio</a>
+      <a href="https://nerisatech.com/landing-pages/">Landing Pages</a>
+      <a href="https://nerisatech.com/checador/">Checador Web</a>
+      <a href="mailto:hola@nerisatech.com">Email</a>
+    </nav>
+    <div>© 2026 Nerisa Tech. Todos los derechos reservados.</div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/523319074029?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20NerisaTech" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" title="WhatsApp: +52 33 1907 4029"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+</body>
+</html>
