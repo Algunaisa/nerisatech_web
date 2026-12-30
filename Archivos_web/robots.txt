@@ -2,6 +2,8 @@ User-agent: *
 Allow: /
 Disallow: /isa/analytics/
 Disallow: /gdlmrclean/
+Disallow: /admin.html
+Disallow: /admin/
 
 Sitemap: https://nerisatech.com/sitemap.xml
 Sitemap: https://nerisatech.com/video-sitemap.xml

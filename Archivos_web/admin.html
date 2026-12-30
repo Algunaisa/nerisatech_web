@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06111f">
+<meta name="robots" content="noindex, nofollow">
+<title>Analítica · Panel de administración | NerisaTech</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06111f;--panel:#0a1d2e;--panel2:#0c2437;--teal:#00ddca;--teal2:#00aebd;--mint:#7cf7d4;--white:#f4f8fb;--muted:#a9bac7;--line:rgba(91,180,203,.27);--shadow:0 24px 70px rgba(0,0,0,.35);--radius:20px;--danger:#ff6b6b}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--white);font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;background:rgba(255,255,255,.06);border:1px solid rgba(91,180,203,.16);padding:2px 6px;border-radius:5px;word-break:break-all}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.ambient{position:fixed;inset:0;pointer-events:none;z-index:-2;background:radial-gradient(ellipse at 80% 8%,rgba(0,183,183,.14),transparent 36%),radial-gradient(ellipse at 8% 78%,rgba(0,221,202,.07),transparent 36%),linear-gradient(180deg,#06111f,#071625 55%,#06111f)}
+.ambient:before,.ambient:after{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.45}
+.ambient:before{width:440px;height:440px;background:rgba(0,221,202,.10);top:-90px;right:8%}
+.ambient:after{width:380px;height:380px;background:rgba(124,247,212,.07);bottom:6%;left:-90px}
+
+/* Header */
+.admin-header{position:sticky;top:0;z-index:50;background:rgba(5,16,29,.86);backdrop-filter:blur(18px);border-bottom:1px solid rgba(0,221,202,.13)}
+.header-inner{width:min(1180px,calc(100% - 40px));margin:auto;min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.brand img{height:34px;width:auto}
+.admin-nav{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.admin-nav a,.nav-current{padding:8px 13px;border-radius:10px;white-space:nowrap}
+.nav-current{color:#d9fffb;background:rgba(0,221,202,.12);box-shadow:inset 0 0 0 1px rgba(0,221,202,.28)}
+.admin-nav a{color:var(--muted);transition:color .2s,background .2s}
+.admin-nav a:hover{color:var(--teal);background:rgba(0,221,202,.07)}
+.admin-user{display:flex;align-items:center;gap:12px;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.user-name{color:#dbe7ee;font-weight:700}
+.admin-main{flex:1;display:flex;flex-direction:column}
+.container{width:min(1180px,calc(100% - 40px));margin:auto}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:12px;font-weight:800;font-size:14px;border:1px solid transparent;transition:transform .2s,box-shadow .2s,background .2s,color .2s;text-align:center;background:transparent}
+.btn:hover{transform:translateY(-2px)}
+.btn:disabled{opacity:.65;cursor:wait;transform:none}
+.btn-primary{background:linear-gradient(110deg,#00e8d2,#00bfc8);color:#03131c;box-shadow:0 10px 30px rgba(0,221,202,.18)}
+.btn-outline{border-color:rgba(0,221,202,.55);color:#f3fbfc;background:rgba(4,20,32,.42)}
+.btn-outline:hover{background:rgba(0,221,202,.09)}
+.btn-ghost{border-color:rgba(91,180,203,.35);color:#dbe7ee;background:rgba(255,255,255,.03)}
+.btn-ghost:hover{background:rgba(255,255,255,.07)}
+.btn-sm{padding:8px 13px;border-radius:10px;font-size:12px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:2px;color:var(--teal);font-size:11px;font-weight:800}
+.eyebrow:before{content:"";width:28px;height:3px;background:var(--teal);box-shadow:0 0 14px var(--teal)}
+
+/* Login */
+.auth-wrap{flex:1;display:grid;place-items:center;padding:48px 20px}
+.auth-card{width:min(450px,100%);padding:36px;border:1px solid rgba(0,221,202,.35);border-radius:24px;background:radial-gradient(ellipse at 15% 0%,rgba(0,221,202,.13),transparent 45%),linear-gradient(145deg,rgba(12,37,57,.96),rgba(6,19,33,.98));box-shadow:var(--shadow)}
+.auth-card h1{font-size:clamp(26px,4vw,34px);line-height:1.08;letter-spacing:-1.1px;margin:14px 0 10px}
+.auth-card>p{font-size:13.5px;line-height:1.7;color:var(--muted);margin:0}
+.auth-form{margin-top:24px;display:grid;gap:15px}
+.auth-form label{display:grid;gap:7px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#c9d8e2}
+.auth-form input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#071625;color:var(--white);font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;transition:border-color .2s,box-shadow .2s}
+.auth-form input:focus{border-color:rgba(0,221,202,.75);box-shadow:0 0 0 3px rgba(0,221,202,.14);outline:none}
+.auth-form .btn{width:100%;margin-top:4px;padding:13px 18px}
+.auth-message{min-height:20px;margin:0;font-size:12.5px;color:#ffb7b7;line-height:1.45}
+.auth-message.is-ok{color:#9ff5e6}
+.auth-note{margin-top:22px;padding:13px 15px;border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:12px;background:rgba(4,18,30,.5);font-size:11.5px;line-height:1.65;color:var(--muted)}
+
+/* Dashboard */
+.dashboard{padding:38px 0 34px}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:24px}
+.page-head h1{font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:-1.5px;margin:10px 0 8px}
+.page-head p{color:var(--muted);font-size:13.5px;margin:0;max-width:680px}
+.page-head .updated{margin-top:8px;font-size:12px;color:#8aa3b4}
+.page-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.range-tabs{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:rgba(4,18,30,.55)}
+.range-link{border:0;background:transparent;color:var(--muted);font-weight:800;font-size:12px;padding:7px 11px;border-radius:9px;white-space:nowrap;transition:background .2s,color .2s}
+.range-link:hover{color:#dbe7ee}
+.range-link.is-active{background:rgba(0,221,202,.14);color:#d9fffb;box-shadow:inset 0 0 0 1px rgba(0,221,202,.35)}
+.flash{padding:13px 17px;margin-bottom:18px;border:1px solid rgba(0,221,202,.35);border-radius:14px;background:rgba(0,221,202,.08);color:#d4f1ec;font-size:13px}
+
+/* Stats */
+.stats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:18px}
+.stat-card{padding:20px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(12,37,57,.82),rgba(5,19,32,.9));box-shadow:0 18px 45px -32px rgba(0,0,0,.7)}
+.stat-card span{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.stat-card strong{display:block;font-size:31px;line-height:1.1;letter-spacing:-1px;margin:8px 0 6px;color:var(--white)}
+.stat-card small{display:block;font-size:11.5px;color:#8aa3b4;line-height:1.4}
+.stat-card.stat-teal{border-color:rgba(0,221,202,.45);background:radial-gradient(ellipse at 85% 0%,rgba(0,221,202,.15),transparent 50%),linear-gradient(145deg,rgba(12,37,57,.86),rgba(5,19,32,.92))}
+.stat-card.stat-teal strong{color:var(--mint)}
+.stat-card.stat-mint{border-color:rgba(124,247,212,.45);background:radial-gradient(ellipse at 85% 0%,rgba(124,247,212,.14),transparent 50%),linear-gradient(145deg,rgba(12,37,57,.86),rgba(5,19,32,.92))}
+.stat-card.stat-mint strong{color:var(--mint)}
+
+/* Paneles */
+.panel{padding:24px;border:1px solid var(--line);border-radius:var(--radius);background:rgba(10,29,46,.72);box-shadow:0 20px 55px -40px rgba(0,0,0,.6);margin-bottom:18px}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.panel-head h2{font-size:18px;line-height:1.2;letter-spacing:-.3px;margin:0 0 4px}
+.panel-head p{font-size:12.5px;color:var(--muted);margin:0;max-width:640px}
+.panel-subhead{margin:24px 0 14px;padding-top:20px;border-top:1px solid rgba(91,180,203,.18)}
+.panel-subhead h3{font-size:14px;margin:0;letter-spacing:-.1px}
+.panel-empty{font-size:12.5px;color:var(--muted);margin:4px 0 0}
+.note{font-size:11.5px;line-height:1.65;color:#8aa3b4;margin:18px 0 0}
+.analytics-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.analytics-grid>.panel{margin-bottom:0}
+.analytics-grid{margin-bottom:18px}
+
+/* Gráfica */
+.chart-legend{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.legend-dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(180deg,var(--mint),var(--teal2));box-shadow:0 0 10px rgba(0,221,202,.5)}
+.chart{display:flex;align-items:stretch;gap:4px;height:250px;padding:8px 0 28px;border-bottom:1px solid rgba(91,180,203,.14)}
+.chart-col{position:relative;flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;justify-content:center}
+.chart-bar{display:block;width:100%;max-width:24px;min-height:2px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--mint),var(--teal2));transition:filter .15s,transform .15s}
+.chart-col:hover .chart-bar{filter:brightness(1.22);transform:scaleX(1.08)}
+.chart-bar.is-empty{opacity:.22;background:rgba(124,247,212,.55)}
+.chart-label{position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);font-size:10px;color:var(--muted);white-space:nowrap;pointer-events:none}
+
+/* Barras horizontales */
+.bar-list{display:grid;gap:14px}
+.bar-row{display:grid;gap:6px}
+.bar-meta{display:flex;align-items:baseline;justify-content:space-between;gap:14px;font-size:13px;color:#dbe6ec}
+.bar-meta span{min-width:0;overflow-wrap:anywhere}
+.bar-meta strong{flex-shrink:0;color:var(--white);font-size:13px}
+.bar-track{height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.bar-fill{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal2),var(--teal));min-width:0}
+
+/* Tablas */
+.table-wrap{overflow-x:auto;border:1px solid rgba(91,180,203,.16);border-radius:14px}
+.mini-table{width:100%;border-collapse:collapse;font-size:13px}
+.mini-table th{text-align:left;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:#8aa3b4;font-weight:800;padding:10px 14px;background:rgba(4,18,30,.45);border-bottom:1px solid rgba(91,180,203,.18);white-space:nowrap}
+.mini-table td{padding:11px 14px;border-bottom:1px solid rgba(91,180,203,.11);vertical-align:middle;color:#dbe6ec}
+.mini-table tr:last-child td{border-bottom:0}
+.mini-table td strong{color:var(--white)}
+.mini-table .empty-cell{color:var(--muted);font-size:12.5px}
+.cell-sub{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+
+/* Mapa de calor */
+.heat-legend{display:inline-flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);white-space:nowrap}
+.heat-legend i{display:block;width:84px;height:8px;border-radius:99px;background:linear-gradient(90deg,rgba(0,221,202,.10),rgba(0,221,202,.58))}
+.heat-map{display:grid;gap:10px}
+.heat-row{display:grid;grid-template-columns:minmax(170px,1.3fr) minmax(150px,1fr) minmax(130px,1.5fr) 48px;gap:14px;align-items:center;padding:12px 16px;border:1px solid rgba(91,180,203,.2);border-radius:14px}
+.heat-name strong{display:block;font-size:13.5px;line-height:1.25}
+.heat-name small{display:block;font-size:10.5px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.heat-metrics{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:#e1edf3}
+.heat-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+.heat-bar span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal2),var(--mint))}
+.heat-score{font-size:13px;color:#d9fffb;text-align:right}
+
+/* Campañas */
+.campaign-section{margin-top:36px}
+.campaign-head{margin-bottom:18px}
+.campaign-head h2{font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-1px;margin:10px 0 8px}
+.campaign-head p{font-size:13px;color:var(--muted);margin:0;max-width:720px}
+.campaign-url{color:var(--mint);font-size:12px;word-break:break-all}
+.campaign-url:hover{text-decoration:underline}
+.campaign-table td{vertical-align:middle}
+
+/* Footer */
+.admin-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:34px;padding-top:22px;border-top:1px solid rgba(91,180,203,.18);font-size:12px;color:var(--muted)}
+.admin-footer a:hover{color:var(--teal)}
+
+@media(max-width:1050px){
+  .stats-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:900px){
+  .analytics-grid{grid-template-columns:1fr}
+  .heat-row{grid-template-columns:1fr 1fr;gap:10px 14px}
+  .heat-bar{grid-column:1 / -1}
+  .heat-score{text-align:left}
+}
+@media(max-width:720px){
+  .header-inner{width:calc(100% - 28px);min-height:66px;gap:12px}
+  .brand img{height:28px}
+  .nav-current{display:none}
+  .admin-nav{gap:2px;font-size:12px}
+  .admin-nav a{padding:7px 9px}
+  .admin-user{gap:8px;font-size:11.5px}
+  .user-name{display:none}
+  .container{width:calc(100% - 28px)}
+  .dashboard{padding:26px 0 28px}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .stat-card{padding:16px}
+  .stat-card strong{font-size:26px}
+  .panel{padding:18px;border-radius:18px}
+  .chart{height:210px;gap:2px}
+  .heat-row{grid-template-columns:1fr;gap:8px}
+  .heat-score{text-align:left}
+  .page-actions{width:100%;justify-content:flex-start}
+}
+@media(max-width:480px){
+  .stats-grid{grid-template-columns:1fr}
+  .range-tabs{width:100%;overflow-x:auto}
+  .range-link{flex:1}
+  .auth-wrap{padding:28px 16px}
+  .auth-card{padding:26px 22px}
+  .chart-label{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  .btn,.chart-bar,.range-link,.admin-nav a{transition:none}
+  .btn:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"></div>
+
+<header class="admin-header">
+  <div class="header-inner">
+    <a class="brand" href="https://nerisatech.com/" aria-label="NerisaTech inicio"><img src="/assets/logo-nerisatech.webp" alt="NerisaTech" width="1164" height="197"></a>
+    <nav class="admin-nav" aria-label="Navegación del admin">
+      <span class="nav-current" aria-current="page">Analítica</span>
+      <a href="https://nerisatech.com/" target="_blank" rel="noopener">Ver sitio</a>
+    </nav>
+    <div class="admin-user" id="adminUser" hidden>
+      <span class="user-name" id="userName"></span>
+      <button type="button" class="btn btn-sm btn-ghost" id="logoutBtn">Cerrar sesión</button>
+    </div>
+  </div>
+</header>
+
+<main class="admin-main">
+  <section id="loginPanel" class="auth-wrap" aria-labelledby="loginTitle">
+    <div class="auth-card">
+      <div class="eyebrow">Panel de administración</div>
+      <h1 id="loginTitle">Analítica de NerisaTech</h1>
+      <p>Acceso privado para consultar visitas, clics en botones, fuentes de tráfico y mapa de calor del sitio.</p>
+      <form id="loginForm" class="auth-form" novalidate>
+        <label for="loginUser">Usuario
+          <input id="loginUser" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        </label>
+        <label for="loginPass">Contraseña
+          <input id="loginPass" name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <button class="btn btn-primary" type="submit" id="loginSubmit">Ingresar</button>
+        <p class="auth-message" id="loginMessage" role="status" aria-live="polite"></p>
+      </form>
+      <p class="auth-note">La analítica es propia, anónima y sin cookies de publicidad. El visitante se identifica con un identificador aleatorio del navegador; no se guardan direcciones IP ni user-agent en claro.</p>
+    </div>
+  </section>
+
+  <section id="dashboard" class="dashboard container" hidden aria-label="Analítica del sitio">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">Panel de administración</div>
+        <h1>Analítica del sitio</h1>
+        <p>Visitas, interacción con botones y mapa de calor por sección. Datos anónimos y sin cookies de publicidad.</p>
+        <p class="updated" id="updatedAt" role="status" aria-live="polite"></p>
+      </div>
+      <div class="page-actions">
+        <a class="btn btn-sm btn-outline" id="exportBtn" href="/admin/api.php?action=export&days=30">Exportar CSV</a>
+        <div class="range-tabs" role="group" aria-label="Rango de fechas">
+          <button type="button" class="range-link" data-days="7">Últimos 7 días</button>
+          <button type="button" class="range-link is-active" data-days="30">Últimos 30 días</button>
+          <button type="button" class="range-link" data-days="90">Últimos 90 días</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="flash" id="emptyNotice" hidden>Aún no hay datos en este rango. Navega por el sitio público para empezar a recopilar visitas e interacciones.</div>
+
+    <div class="stats-grid" id="statsGrid"></div>
+
+    <article class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Visitas por día</h2>
+          <p id="chartSubtitle">—</p>
+        </div>
+        <div class="chart-legend"><span class="legend-dot"></span> Visitas</div>
+      </div>
+      <div class="chart" id="dailyChart" role="img" aria-label="Gráfica de visitas por día"></div>
+    </article>
+
+    <div class="analytics-grid">
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Botones más usados</h2>
+            <p>Clics registrados en enlaces y llamados a la acción.</p>
+          </div>
+        </div>
+        <div class="bar-list" id="topButtons"></div>
+        <div class="panel-subhead"><h3>Formularios enviados</h3></div>
+        <div class="bar-list" id="topForms"></div>
+      </article>
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Páginas más visitadas</h2>
+            <p>Vistas por página en el rango seleccionado.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="mini-table">
+            <thead><tr><th>Página</th><th>Visitas</th></tr></thead>
+            <tbody id="pagesBody"></tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+
+    <div class="analytics-grid">
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Fuentes de tráfico</h2>
+            <p>De dónde llegan las visitas: redes sociales, búsqueda, NFC/QR o directo.</p>
+          </div>
+        </div>
+        <div class="bar-list" id="sourcesList"></div>
+        <div class="panel-subhead"><h3>Campañas UTM</h3></div>
+        <div class="bar-list" id="campaignsList"></div>
+        <p class="note">Los enlaces completos para cada canal están en la sección <strong>Datos para medir campañas</strong>, al final de la página.</p>
+      </article>
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Visitantes recurrentes</h2>
+            <p>Visitantes anónimos que regresaron en dos o más días del rango.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="mini-table">
+            <thead><tr><th>Visitante</th><th>Días</th><th>Visitas</th><th>Última visita</th><th>Fuente</th></tr></thead>
+            <tbody id="returningBody"></tbody>
+          </table>
+        </div>
+        <p class="note">Identificador aleatorio del navegador. No contiene datos personales.</p>
+      </article>
+    </div>
+
+    <article class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Mapa de calor por sección</h2>
+          <p>La intensidad combina vistas de sección y clics. Las secciones más iluminadas concentran más interacción.</p>
+        </div>
+        <div class="heat-legend"><span>Menos</span><i></i><span>Más</span></div>
+      </div>
+      <div class="heat-map" id="heatMap"></div>
+      <p class="note">Datos anónimos del rango seleccionado. No se guardan direcciones IP ni cookies de analítica; el visitante se identifica con un identificador anónimo del navegador.</p>
+    </article>
+
+    <section class="campaign-section" aria-labelledby="campaignTitle">
+      <div class="campaign-head">
+        <div class="eyebrow">Datos técnicos</div>
+        <h2 id="campaignTitle">Datos para medir campañas</h2>
+        <p>Usa estos enlaces completos en redes sociales, NFC, QR o email. El botón Copiar guarda la URL con sus parámetros UTM.</p>
+      </div>
+      <div class="panel">
+        <div class="table-wrap">
+          <table class="mini-table campaign-table">
+            <thead>
+              <tr><th>Canal</th><th>Campaña</th><th>Enlace completo</th><th></th></tr>
+            </thead>
+            <tbody id="campaignBody"></tbody>
+          </table>
+        </div>
+        <p class="note">Pega el enlace en la biografía, la publicación, el tag NFC o el código QR. No cambies los parámetros UTM.</p>
+      </div>
+    </section>
+
+    <footer class="admin-footer">
+      <span>© 2026 NerisaTech · Analítica propia</span>
+      <a href="https://nerisatech.com/" target="_blank" rel="noopener">nerisatech.com</a>
+    </footer>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var API = '/admin/api.php';
+  var NUMBER_FORMAT = new Intl.NumberFormat('es-MX');
+  var DATE_FORMAT = new Intl.DateTimeFormat('es-MX', { dateStyle: 'short', timeStyle: 'short' });
+  var state = { days: 30, loading: false, requestId: 0 };
+  var el = function (selector, root) { return (root || document).querySelector(selector); };
+
+  function num(value) { return NUMBER_FORMAT.format(Number(value) || 0); }
+
+  function esc(value) {
+    return String(value === null || value === undefined ? '' : value).replace(/[&<>"']/g, function (char) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char];
+    });
+  }
+
+  function humanLabel(label) {
+    var text = String(label === null || label === undefined ? '' : label).replace(/[_-]+/g, ' ').trim();
+    if (!text) return '—';
+    return text.split(/\s+/).map(function (word) {
+      return word.charAt(0).toUpperCase() + word.slice(1);
+    }).join(' ');
+  }
+
+  function formatDate(unixSeconds) {
+    var value = Number(unixSeconds) || 0;
+    if (!value) return '—';
+    return DATE_FORMAT.format(new Date(value * 1000));
+  }
+
+  function dayLabel(isoDate) {
+    var parts = String(isoDate || '').split('-');
+    if (parts.length !== 3) return String(isoDate || '');
+    return parts[2] + '/' + parts[1];
+  }
+
+  function request(action, options) {
+    options = options || {};
+    var url = API + '?action=' + encodeURIComponent(action);
+    if (options.query) url += '&' + new URLSearchParams(options.query).toString();
+    var init = {
+      method: options.method || 'GET',
+      credentials: 'same-origin',
+      headers: { 'Accept': 'application/json' }
+    };
+    if (options.body !== undefined) {
+      init.headers['Content-Type'] = 'application/json';
+      init.body = JSON.stringify(options.body);
+    }
+    return fetch(url, init).then(function (res) {
+      return res.text().then(function (text) {
+        var data = null;
+        try { data = text ? JSON.parse(text) : null; } catch (error) { data = null; }
+        if (!res.ok || !data || data.ok === false) {
+          var err = new Error((data && data.message) || 'No se pudo completar la solicitud.');
+          err.status = res.status;
+          throw err;
+        }
+        return data;
+      });
+    });
+  }
+
+  function showLogin(message, ok) {
+    el('#dashboard').hidden = true;
+    el('#loginPanel').hidden = false;
+    el('#adminUser').hidden = true;
+    var msg = el('#loginMessage');
+    msg.textContent = message || '';
+    msg.classList.toggle('is-ok', Boolean(ok));
+    window.setTimeout(function () { el('#loginUser').focus(); }, 60);
+  }
+
+  function showDashboard(user) {
+    el('#loginPanel').hidden = true;
+    el('#dashboard').hidden = false;
+    el('#adminUser').hidden = false;
+    el('#userName').textContent = user || 'admin';
+    el('#loginMessage').textContent = '';
+  }
+
+  function clearDashboard() {
+    ['#statsGrid', '#dailyChart', '#topButtons', '#topForms', '#pagesBody', '#sourcesList', '#campaignsList', '#returningBody', '#heatMap', '#campaignBody'].forEach(function (selector) {
+      var node = el(selector);
+      if (node) node.innerHTML = '';
+    });
+    el('#updatedAt').textContent = '';
+    el('#chartSubtitle').textContent = '—';
+    el('#emptyNotice').hidden = true;
+  }
+
+  function renderBars(rows, max, emptyText, labeler) {
+    if (!rows || !rows.length) return '<p class="panel-empty">' + esc(emptyText) + '</p>';
+    var top = Math.max(1, Number(max) || 1);
+    return rows.map(function (row) {
+      var pct = Math.max(0, Math.min(100, Math.round((Number(row.count) / top) * 100)));
+      var label = labeler ? labeler(row.label) : humanLabel(row.label);
+      return '<div class="bar-row">' +
+        '<div class="bar-meta"><span>' + esc(label) + '</span><strong>' + num(row.count) + '</strong></div>' +
+        '<div class="bar-track"><span class="bar-fill" style="width:' + pct + '%"></span></div>' +
+        '</div>';
+    }).join('');
+  }
+
+  function renderSummary(data) {
+    var summary = data.summary || {};
+    var isEmpty = !data.events || (
+      Number(summary.pageviews || 0) === 0 &&
+      Number(summary.clicks || 0) === 0 &&
+      Number(summary.forms || 0) === 0 &&
+      Number(summary.section_views || 0) === 0
+    );
+    el('#emptyNotice').hidden = !isEmpty;
+
+    var stats = [
+      { label: 'Visitas', value: summary.pageviews, note: data.rangeLabel },
+      { label: 'Visitantes únicos', value: summary.visitors, note: 'identificador anónimo' },
+      { label: 'Clics en botones', value: summary.clicks, note: 'enlaces y llamados a la acción', accent: 'teal' },
+      { label: 'Formularios enviados', value: summary.forms, note: 'formularios del sitio' },
+      { label: 'Visitantes que regresaron', value: summary.returning, note: '2 o más días distintos', accent: 'mint' }
+    ];
+    el('#statsGrid').innerHTML = stats.map(function (item) {
+      return '<article class="stat-card' + (item.accent ? ' stat-' + item.accent : '') + '">' +
+        '<span>' + esc(item.label) + '</span>' +
+        '<strong>' + num(item.value) + '</strong>' +
+        '<small>' + esc(item.note) + '</small>' +
+        '</article>';
+    }).join('');
+
+    var maxDaily = Math.max(1, Number(data.max && data.max.daily) || 1);
+    el('#chartSubtitle').textContent = (data.rangeLabel || '') + ' · máximo ' + num(maxDaily) + ' visitas en un día';
+    var daily = data.daily || [];
+    var labelEvery = daily.length <= 7 ? 1 : Math.ceil(daily.length / 7);
+    el('#dailyChart').innerHTML = daily.map(function (row, index) {
+      var pct = Math.max(0, Math.min(100, Math.round((Number(row.pageviews) / maxDaily) * 100)));
+      var showLabel = index === 0 || index === daily.length - 1 || index % labelEvery === 0;
+      var tip = dayLabel(row.date) + ': ' + num(row.pageviews) + ' visitas, ' + num(row.clicks) + ' clics';
+      return '<div class="chart-col" title="' + esc(tip) + '">' +
+        '<span class="chart-bar' + (Number(row.pageviews) === 0 ? ' is-empty' : '') + '" style="height:' + pct + '%"></span>' +
+        (showLabel ? '<span class="chart-label">' + esc(dayLabel(row.date)) + '</span>' : '') +
+        '</div>';
+    }).join('');
+
+    el('#topButtons').innerHTML = renderBars(data.topButtons, data.max && data.max.button, 'Todavía no hay clics registrados.');
+    el('#topForms').innerHTML = renderBars(data.topForms, data.max && data.max.form, 'Todavía no hay formularios enviados.');
+
+    el('#pagesBody').innerHTML = (data.pages || []).map(function (row) {
+      return '<tr><td><code>' + esc(row.label) + '</code></td><td><strong>' + num(row.count) + '</strong></td></tr>';
+    }).join('') || '<tr><td colspan="2" class="empty-cell">Todavía no hay visitas registradas.</td></tr>';
+
+    el('#sourcesList').innerHTML = renderBars(data.sources, data.max && data.max.source, 'Todavía no hay visitas con fuente registrada.', function (label) {
+      return String(label || '—');
+    });
+    el('#campaignsList').innerHTML = renderBars(data.campaigns, data.max && data.max.campaign, 'Sin campañas UTM todavía.', function (label) {
+      return String(label || '—');
+    });
+
+    el('#returningBody').innerHTML = (data.returningVisitors || []).map(function (visitor) {
+      return '<tr>' +
+        '<td><code>V-' + esc(String(visitor.id || '').slice(0, 8)) + '…</code></td>' +
+        '<td>' + num(visitor.days) + '</td>' +
+        '<td>' + num(visitor.pageviews) + '</td>' +
+        '<td>' + esc(formatDate(visitor.last)) + '</td>' +
+        '<td>' + esc(visitor.source_label || '—') + '</td>' +
+        '</tr>';
+    }).join('') || '<tr><td colspan="5" class="empty-cell">Todavía no hay visitantes que hayan regresado en este rango.</td></tr>';
+
+    var sections = data.sections || [];
+    if (!sections.length) {
+      el('#heatMap').innerHTML = '<p class="panel-empty">Todavía no hay interacción por sección.</p>';
+    } else {
+      el('#heatMap').innerHTML = sections.map(function (section) {
+        var heat = Math.max(0, Math.min(100, Number(section.heat) || 0));
+        var alpha = (0.10 + (heat / 100) * 0.48).toFixed(2);
+        var forms = Number(section.forms) > 0 ? '<span>' + num(section.forms) + ' formularios</span>' : '';
+        return '<div class="heat-row" style="background:rgba(0,221,202,' + alpha + ')">' +
+          '<div class="heat-name"><strong>' + esc(section.label) + '</strong><small>' + esc(section.name) + '</small></div>' +
+          '<div class="heat-metrics"><span>' + num(section.views) + ' vistas</span><span>' + num(section.clicks) + ' clics</span>' + forms + '</div>' +
+          '<div class="heat-bar"><span style="width:' + heat + '%"></span></div>' +
+          '<strong class="heat-score">' + heat + '%</strong>' +
+          '</div>';
+      }).join('');
+    }
+
+    el('#campaignBody').innerHTML = (data.campaignLinks || []).map(function (link) {
+      return '<tr>' +
+        '<td><strong>' + esc(link.channel) + '</strong><small class="cell-sub">' + esc(link.type) + '</small></td>' +
+        '<td><code>' + esc(link.campaign) + '</code></td>' +
+        '<td><a class="campaign-url" href="' + esc(link.url) + '" target="_blank" rel="noopener">' + esc(link.url) + '</a></td>' +
+        '<td><button type="button" class="btn btn-sm btn-outline copy-btn" data-copy="' + esc(link.url) + '">Copiar</button></td>' +
+        '</tr>';
+    }).join('');
+
+    el('#updatedAt').textContent = 'Actualizado: ' + formatDate(data.generatedAt) + ' · ' + (data.rangeLabel || '');
+  }
+
+  function loadSummary() {
+    var requestId = ++state.requestId;
+    el('#updatedAt').textContent = 'Actualizando…';
+    return request('summary', { query: { days: state.days } }).then(function (data) {
+      if (requestId !== state.requestId) return;
+      renderSummary(data);
+    }).catch(function (error) {
+      if (requestId !== state.requestId) return;
+      if (error.status === 401) {
+        showLogin('Tu sesión expiró. Inicia sesión de nuevo.');
+        return;
+      }
+      el('#updatedAt').textContent = 'No se pudieron cargar los datos. Intenta de nuevo.';
+    });
+  }
+
+  el('#loginForm').addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (state.loading) return;
+    var username = el('#loginUser').value.trim();
+    var password = el('#loginPass').value;
+    var message = el('#loginMessage');
+    if (!username || !password) {
+      message.textContent = 'Escribe tu usuario y contraseña.';
+      message.classList.remove('is-ok');
+      return;
+    }
+    state.loading = true;
+    var submit = el('#loginSubmit');
+    var previous = submit.textContent;
+    submit.disabled = true;
+    submit.textContent = 'Ingresando…';
+    message.classList.remove('is-ok');
+    message.textContent = '';
+    request('login', { method: 'POST', body: { username: username, password: password } }).then(function (result) {
+      el('#loginPass').value = '';
+      showDashboard(result.user || username);
+      return loadSummary();
+    }).catch(function (error) {
+      message.textContent = error.message || 'Usuario o contraseña incorrectos.';
+    }).finally(function () {
+      state.loading = false;
+      submit.disabled = false;
+      submit.textContent = previous;
+    });
+  });
+
+  el('#logoutBtn').addEventListener('click', function () {
+    request('logout', { method: 'POST' }).catch(function () {}).finally(function () {
+      clearDashboard();
+      showLogin('Sesión cerrada.', true);
+    });
+  });
+
+  document.querySelectorAll('.range-link').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var days = parseInt(button.getAttribute('data-days'), 10);
+      if ([7, 30, 90].indexOf(days) === -1 || days === state.days) return;
+      state.days = days;
+      document.querySelectorAll('.range-link').forEach(function (item) {
+        item.classList.toggle('is-active', item === button);
+      });
+      el('#exportBtn').setAttribute('href', API + '?action=export&days=' + days);
+      loadSummary();
+    });
+  });
+
+  function legacyCopy(text) {
+    try {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(area);
+      return ok;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  el('#campaignBody').addEventListener('click', function (event) {
+    var button = event.target.closest('.copy-btn');
+    if (!button) return;
+    var text = button.getAttribute('data-copy') || '';
+    copyText(text).then(function (ok) {
+      button.textContent = ok ? 'Copiado' : 'No se pudo';
+      button.disabled = true;
+      window.setTimeout(function () {
+        button.textContent = 'Copiar';
+        button.disabled = false;
+      }, 1500);
+    });
+  });
+
+  request('session').then(function (session) {
+    if (!session.configured) {
+      showLogin('El panel aún no está configurado en el servidor.');
+      return;
+    }
+    if (session.authenticated) {
+      showDashboard(session.user);
+      loadSummary();
+    } else {
+      showLogin('');
+    }
+  }).catch(function () {
+    showLogin('No se pudo conectar con el servidor. Recarga la página.');
+  });
+})();
+</script>
+</body>
+</html>

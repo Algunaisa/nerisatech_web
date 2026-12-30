@@ -103,6 +103,20 @@ python deploy.py upload index.html ads.txt      # subir archivos concretos (ruta
 
 ---
 
+## 📊 Analítica propia (`/admin.html`)
+
+El sitio incluye un panel de analítica propio, anónimo y sin cookies de publicidad:
+
+- Panel: `https://nerisatech.com/admin.html` (login privado; usa las mismas credenciales que el admin de UrbanArte).
+- Script de seguimiento: `Archivos_web/assets/analytics.js`, incluido en inicio, landing pages, checador y 404.
+- Backend PHP: `Archivos_web/admin/track.php` (recibe eventos) y `Archivos_web/admin/api.php` (sesión, resumen y exportación CSV); la lógica vive en `Archivos_web/admin/lib.php`.
+- Datos: archivos JSONL mensuales en `Archivos_web/admin/data/analytics/` del servidor (protegidos con `.htaccess`, fuera de git y de `deploy.py`).
+- Configuración privada: `Archivos_web/admin/config.local.php` solo existe en el servidor (usuario, hash de contraseña, URL base y zona horaria). No se sube con `deploy.py` ni con git. Para cambiar la contraseña, actualiza `admin_pass_hash` con `password_hash('nueva-contraseña', PASSWORD_DEFAULT)`.
+
+El panel incluye visitas, visitantes únicos, clics en botones, formularios, visitantes que regresaron, visitas por día, botones y páginas más usadas, fuentes de tráfico, campañas UTM, mapa de calor por sección, enlaces para medir campañas y exportación a CSV.
+
+---
+
 ## 🤝 Cómo contribuir
 
 Si formas parte del equipo:

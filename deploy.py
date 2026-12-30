@@ -33,15 +33,15 @@ REMOTE_DIR_DEFAULT = "domains/nerisatech.com/public_html"
 # Carpetas dentro de Archivos_web que no se publican.
 SKIP_DIRS = {".deep-copilot", "node_modules", "__pycache__"}
 # Archivos dentro de Archivos_web que no se publican.
-SKIP_FILES = {".DS_Store", "Thumbs.db"}
-# Borradores que se conservan solo en el repo.
-SKIP_PREFIXES = ("isa/portafolio/_noTocar/",)
+SKIP_FILES = {".DS_Store", "Thumbs.db", "config.local.php"}
+# Borradores que se conservan solo en el repo y datos generados en el servidor.
+SKIP_PREFIXES = ("isa/portafolio/_noTocar/", "admin/data/analytics/")
 # Archivos cuya version del servidor es mas nueva que la del repo.
 # Se pueden subir con "upload <archivo>" de forma explicita, pero no con upload-all.
 PROTECTED = {"QRGames/index.html"}
 
 WEB_EXT = {
-    ".html", ".htm", ".css", ".js", ".json", ".svg", ".png", ".jpg", ".jpeg",
+    ".html", ".htm", ".css", ".js", ".json", ".php", ".svg", ".png", ".jpg", ".jpeg",
     ".webp", ".gif", ".ico", ".pdf", ".txt", ".xml", ".webmanifest",
     ".mp4", ".webm",
 }

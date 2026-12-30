@@ -6,3 +6,7 @@ server/
 *.zip
 **/__pycache__/
 *.pyc
+
+# Configuración y datos privados del panel de analítica
+Archivos_web/admin/config.local.php
+Archivos_web/admin/data/analytics/
